@@ -1,0 +1,28 @@
+name: iac
+description: Infrastructure as Code tool payloads
+
+payloads:
+  # Terraform
+  - terraform-external
+
+  # Pulumi
+  - pulumi-config
+  - pulumi-node-config
+
+  # Serverless Framework
+  - serverless-config
+
+  # Ansible
+  - ansible-playbook
+  - ansible-role
+
+  # Vagrant
+  - vagrant-config
+
+  # Packer
+  - packer-config
+  - packer-json-config
+
+  # Dagger
+  - dagger-config
+  - dagger-module

@@ -1,0 +1,31 @@
+name: lsp
+description: Language Server Protocol and editor configuration payloads
+
+payloads:
+  # C/C++ LSP
+  - lsp-clangd
+  - lsp-compile-commands
+  - lsp-ccls
+
+  # Python LSP
+  - lsp-pyright
+
+  # Rust LSP
+  - lsp-rust-analyzer
+
+  # Lua LSP
+  - lsp-lua-ls
+
+  # Swift LSP
+  - lsp-sourcekit
+
+  # Schema-based SSRF
+  - lsp-json-schema
+  - lsp-yaml-schema
+
+  # Editor-specific
+  - lsp-nvim-exrc
+  - lsp-emacs-dir-locals
+  - lsp-sublime-lsp
+  - lsp-helix
+  - lsp-zed

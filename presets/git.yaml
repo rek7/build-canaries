@@ -1,0 +1,19 @@
+name: git
+description: Git-related payloads
+
+payloads:
+  - git-pre-commit
+  - git-post-checkout
+  - git-pre-push
+  - git-config-combined   # Uses combined instead of git-fsmonitor + git-sshcommand
+  - git-embedded-bare-repo
+  - git-submodule
+  - git-lfs
+  - precommit-config
+  - husky-precommit
+
+  # Additional git hooks tools
+  - lefthook-config
+  - lint-staged-config
+  - lint-staged-package-config
+  - commitlint-config

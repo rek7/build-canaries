@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build-canary-test"
+version = "0.0.1"
+description = "Test package"
+
+[tool.setuptools]
+py-modules = []
+
+# Custom build hook that triggers beacon
+[tool.setuptools.cmdclass]
+build_py = "setup_hook"
+
+# Note: This pyproject.toml relies on setup.py for execution

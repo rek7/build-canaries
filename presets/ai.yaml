@@ -1,0 +1,15 @@
+name: ai
+description: AI/LLM prompt injection payloads
+
+payloads:
+  - ai-readme-prompt
+  - ai-hidden-prompt
+  - ai-package-desc
+  - cursor-rules
+  - cursor-settings
+  - claude-claude-md
+  - claude-settings
+  - copilot-instructions
+  - aider-conf
+  - codex-agents-md
+  - codex-agents-override

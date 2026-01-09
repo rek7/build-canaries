@@ -1,0 +1,11 @@
+name: editors
+description: Editor and IDE payloads
+
+payloads:
+  - vscode-tasks
+  - vscode-settings
+  - jetbrains-external-tools
+  - jetbrains-run-config
+  - jetbrains-file-watcher
+  - cursor-rules
+  - cursor-settings

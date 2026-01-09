@@ -1,0 +1,7 @@
+name: task-runners
+description: Task runner payloads
+
+payloads:
+  - just-justfile
+  - taskfile-taskfile
+  - make-all

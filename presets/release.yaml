@@ -1,0 +1,14 @@
+name: release
+description: Release and formatting tool payloads
+
+payloads:
+  # semantic-release
+  - semantic-release-config
+  - semantic-release-plugin
+
+  # Prettier
+  - prettier-config
+
+  # Storybook
+  - storybook-main
+  - storybook-preview

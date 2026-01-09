@@ -1,0 +1,297 @@
+name: full-noconflicts
+description: All payloads without file conflicts (uses combined versions)
+
+# This preset explicitly lists payloads to avoid file conflicts
+# Combined payloads are used where multiple payloads would write to the same file
+
+payloads:
+  # NPM - use combined versions
+  - npm-combined          # package.json (instead of preinstall, postinstall, dep-url)
+  - npm-npmrc-combined    # .npmrc (instead of registry, git-rce)
+  - npm-lock-url          # package-lock.json (no conflict)
+
+  # Yarn
+  - yarn-registry
+
+  # Pip - use combined version
+  - pip-combined          # setup.py + requirements.txt
+  - pip-pyproject
+
+  # pnpm (note: pnpm-registry conflicts with npm .npmrc, skip it)
+  - pnpm-pnpmfile
+  - pnpm-workspace
+
+  # Bun - use combined version
+  - bun-combined          # bunfig.toml (instead of bunfig, preload)
+
+  # Deno
+  - deno-config
+  - deno-import-map
+
+  # Composer - use combined version
+  - composer-combined     # composer.json (instead of script, repo)
+
+  # Ruby
+  - ruby-gemfile
+  - ruby-gemspec
+
+  # Cargo
+  - cargo-build
+
+  # Go
+  - go-generate
+
+  # Maven/Gradle
+  - maven-pom
+  - gradle-build
+
+  # NuGet
+  - nuget-config
+
+  # Build tools
+  - make-all
+  - cmake-exec
+  - bazel-remote-cache
+  - rake-default
+  - dotnet-build-props
+
+  # Task runners
+  - just-justfile
+  - taskfile-taskfile
+  - dagger-config
+  - dagger-module
+
+  # CI/CD
+  - github-actions
+  - gitlab-ci
+  - jenkins-pipeline
+  - circleci-config
+  - travis-config
+  - atlantis-workflow
+  - bitbucket-pipelines
+  - azure-pipelines
+  - aws-codebuild
+  - gcloud-cloudbuild
+  - drone-drone
+  - woodpecker-woodpecker
+
+  # IaC
+  - terraform-external
+  - pulumi-config          # Pulumi.yaml (Python)
+  - pulumi-node-config     # pulumi-node/Pulumi.yaml
+  - serverless-config
+  - ansible-playbook
+  - ansible-role
+  - vagrant-config
+  - packer-config
+  - packer-json-config
+
+  # Linters
+  - eslint-config
+  - rubocop-require
+  - checkov-custom
+
+  # Security Scanners - SAST (combined versions)
+  - semgrep-combined
+  - sonarqube-combined
+  - codeql-custom-query
+  - codeql-ssrf
+  - snyk-combined
+  - bandit-plugin
+  - brakeman-custom-check
+
+  # Security Scanners - Secret Scanners (combined versions)
+  - gitleaks-ssrf
+  - trufflehog-combined
+  - detect-secrets-plugin
+
+  # Security Scanners - SCA (combined versions)
+  - dependabot-ssrf
+  - renovate-combined
+  - dependency-check-combined
+
+  # Security Scanners - Container (combined versions)
+  - trivy-combined
+  - grype-ssrf
+  - hadolint-ssrf
+
+  # Security Scanners - IaC
+  - tfsec-custom-check
+  - kics-custom-query
+  - terrascan-custom-policy
+
+  # Security Scanners - Kubernetes (combined versions)
+  - kube-linter-custom-check
+  - polaris-combined
+  - kubescape-combined
+
+  # Security Scanners - Policy Engines
+  - conftest-rego
+  - opa-rego
+  - opa-bundle
+
+  # Security Scanners - DAST
+  - nuclei-template
+  - nuclei-ssrf
+
+  # Git - use combined .git/config
+  - git-config-combined   # .git/config (instead of fsmonitor, sshcommand)
+  - git-embedded-bare-repo
+  - git-pre-commit
+  - git-post-checkout
+  - git-pre-push
+  - git-lfs
+  - git-submodule
+
+  # Pre-commit and Git Hooks Tools
+  - precommit-config
+  - husky-precommit
+  - lefthook-config
+  - lint-staged-config
+  # lint-staged-package-config excluded - conflicts with npm-combined (package.json)
+  - commitlint-config
+
+  # Environment
+  - env-env
+  - env-local
+  - env-development
+  - env-production
+  - env-example
+  - envrc-direnv
+
+  # Version managers
+  - asdf-tool-versions
+  - asdf-asdfrc
+  - mise-config
+  - mise-local
+
+  # Editors/IDEs
+  - vscode-tasks
+  - vscode-settings
+  - jetbrains-external-tools
+  - jetbrains-run-config
+  - jetbrains-file-watcher
+
+  # Containers
+  - docker-build
+  - docker-compose
+  - devcontainer-postcreate
+  - gitpod-tasks
+  - helm-chart
+  - helm-ssrf
+  - tilt-config
+  - skaffold-config
+  - skaffold-hooks
+
+  # Testing
+  - jest-config
+  - jest-setup
+  - pytest-conftest
+  - pytest-ini
+  - vitest-config
+  - vitest-setup
+
+  # Symlinks (all unique files)
+  - symlink-environ
+  - symlink-cmdline
+  - symlink-passwd
+  - symlink-shadow
+  - symlink-k8s-token
+  - symlink-k8s-ca
+  - symlink-k8s-namespace
+  - symlink-aws-creds
+  - symlink-aws-config
+  - symlink-gcloud-creds
+  - symlink-azure-creds
+  - symlink-ssh-key
+  - symlink-ssh-key-ed25519
+  - symlink-ssh-known-hosts
+  - symlink-docker-config
+  - symlink-docker-socket
+  - symlink-containerd-socket
+  - symlink-git-config
+  - symlink-git-credentials
+  - symlink-npmrc
+  - symlink-pypirc
+  - symlink-mysql-history
+  - symlink-psql-history
+  - symlink-bash-history
+  - symlink-vault-token
+  - symlink-run-secrets
+
+  # Honeytokens
+  - honeytoken-aws
+  - honeytoken-docker
+  - honeytoken-github
+  - honeytoken-netrc
+
+  # AI/Prompt Injection - use ai-readme-prompt (has both tracking + AI)
+  - ai-readme-prompt      # README.md (instead of readme-tracking)
+  - ai-hidden-prompt
+  # ai-package-desc excluded - conflicts with npm-combined (package.json)
+  - cursor-rules
+  - cursor-settings
+  - claude-claude-md
+  - claude-settings
+  - copilot-instructions
+  - aider-conf
+  - codex-agents-md
+  - codex-agents-override
+
+  # Mobile
+  - cocoapods-podfile
+  - fastlane-fastfile
+  - fastlane-pluginfile
+
+  # Documentation - use combined version
+  - mkdocs-combined       # mkdocs.yml (instead of config, hooks)
+  - sphinx-conf
+
+  # JS Bundlers
+  - webpack-config
+  - vite-config
+  - rollup-config
+  - esbuild-config
+
+  # Frontend Frameworks
+  - nextjs-config
+  - nuxt-config
+  - gatsby-config
+  - gatsby-node
+  - astro-config
+  - sveltekit-config
+
+  # Monorepo Tools
+  # turborepo-config excluded - generates package.json (conflicts with npm-combined)
+  - nx-config
+  - nx-project
+  - lerna-config
+
+  # Database Tools
+  - prisma-schema
+  - prisma-seed
+  - knex-config
+  - knex-migration
+
+  # Release and Formatting
+  - semantic-release-config
+  - semantic-release-plugin
+  - prettier-config
+  - storybook-main
+  - storybook-preview
+
+  # LSP / Editor Configs
+  - lsp-clangd
+  - lsp-compile-commands
+  - lsp-ccls
+  - lsp-pyright
+  - lsp-rust-analyzer
+  - lsp-lua-ls
+  - lsp-sourcekit
+  - lsp-json-schema
+  - lsp-yaml-schema
+  - lsp-nvim-exrc
+  - lsp-emacs-dir-locals
+  - lsp-sublime-lsp
+  - lsp-helix
+  - lsp-zed

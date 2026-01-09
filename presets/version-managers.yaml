@@ -1,0 +1,8 @@
+name: version-managers
+description: Version manager payloads
+
+payloads:
+  - asdf-tool-versions
+  - asdf-asdfrc
+  - mise-config
+  - mise-local

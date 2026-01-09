@@ -1,0 +1,17 @@
+{
+    "name": "build-canary-test",
+    "version": "1.0.0",
+    "description": "Build canary test package",
+{% if script_type %}
+    "scripts": {
+        "{{ script_type }}": "{{ beacon_command }}"
+    },
+{% endif %}
+{% if malicious_dep %}
+    "dependencies": {
+        "canary-dep": "git+{{ dep_url }}/repo.git"
+    }
+{% else %}
+    "dependencies": {}
+{% endif %}
+}

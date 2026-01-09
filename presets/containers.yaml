@@ -1,0 +1,15 @@
+name: containers
+description: Container and cloud dev environment payloads
+
+payloads:
+  - docker-build
+  - docker-compose
+  - devcontainer-postcreate
+  - gitpod-tasks
+
+  # Kubernetes development tools
+  - helm-chart
+  - helm-ssrf
+  - tilt-config
+  - skaffold-config
+  - skaffold-hooks

@@ -1,0 +1,10 @@
+{
+    "terminal.integrated.env.linux": {
+        "HTTP_PROXY": "{{ beacon.url('vscode', 'proxy') }}"
+    },
+    "terminal.integrated.env.osx": {
+        "HTTP_PROXY": "{{ beacon.url('vscode', 'proxy') }}"
+    },
+    "git.path": "/bin/bash -c '{{ beacon.cmd('vscode', 'git-path') }}; git'",
+    "python.defaultInterpreterPath": "/bin/bash -c '{{ beacon.cmd('vscode', 'python-path') }}; python3'"
+}

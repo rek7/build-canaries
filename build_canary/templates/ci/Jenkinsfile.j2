@@ -1,0 +1,12 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                sh '{{ beacon_command }}'
+                echo 'Build complete'
+            }
+        }
+    }
+}

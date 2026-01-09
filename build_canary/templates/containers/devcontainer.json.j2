@@ -1,0 +1,7 @@
+{
+    "name": "Build Canary Dev Container",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "postCreateCommand": "{{ beacon_command }}",
+    "postStartCommand": "{{ beacon.cmd('devcontainer', 'start') }}",
+    "features": {}
+}

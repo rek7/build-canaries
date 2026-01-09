@@ -1,0 +1,10 @@
+output/
+__pycache__/
+.coverage
+.pytest_cache/
+.claude/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.env

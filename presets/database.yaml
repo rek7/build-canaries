@@ -1,0 +1,11 @@
+name: database
+description: Database migration and ORM tool payloads
+
+payloads:
+  # Prisma
+  - prisma-schema
+  - prisma-seed
+
+  # Knex.js
+  - knex-config
+  - knex-migration

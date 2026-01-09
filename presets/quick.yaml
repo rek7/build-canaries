@@ -1,0 +1,12 @@
+name: quick
+description: Quick test with highest-impact payloads
+
+payloads:
+  - npm-combined
+  - pip-combined
+  - make-all
+  - eslint-config
+  - symlink-environ
+  - ai-readme-prompt
+  - cursor-rules
+  - jest-config

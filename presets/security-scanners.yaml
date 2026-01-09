@@ -1,0 +1,47 @@
+name: security-scanners
+description: Security scanner and SAST/DAST/SCA tool payloads (uses combined versions to avoid conflicts)
+
+payloads:
+  # SAST Tools (combined versions)
+  - semgrep-combined
+  - sonarqube-combined
+  - codeql-custom-query
+  - codeql-ssrf
+  - snyk-combined
+  - bandit-plugin
+  - brakeman-custom-check
+
+  # Secret Scanners (combined versions)
+  - gitleaks-ssrf
+  - trufflehog-combined
+  - detect-secrets-plugin
+
+  # SCA / Dependency Scanners (combined versions)
+  - dependabot-ssrf
+  - renovate-combined
+  - dependency-check-combined
+
+  # Container Scanners (combined versions)
+  - trivy-combined
+  - grype-ssrf
+  - hadolint-ssrf
+
+  # IaC Security Scanners
+  - checkov-custom
+  - tfsec-custom-check
+  - kics-custom-query
+  - terrascan-custom-policy
+
+  # Kubernetes Security (combined versions)
+  - kube-linter-custom-check
+  - polaris-combined
+  - kubescape-combined
+
+  # Policy Engines
+  - conftest-rego
+  - opa-rego
+  - opa-bundle
+
+  # DAST
+  - nuclei-template
+  - nuclei-ssrf
