@@ -26,23 +26,6 @@ Build Canaries generates payloads designed to trigger during default tool execut
 2. If conflicts exist, consolidate into a single payload that preserves all trigger capabilities
 3. Test payloads trigger directly without extra setup
 4. Regenerate docs after changes: `poetry run canary docs`
-5. Update README.md stats (see below)
-
-### Updating README Stats
-After adding or removing payloads, update the counts in README.md:
-
-```bash
-# Get total payload count
-poetry run canary list | tail -n +3 | wc -l
-
-# Get breakdown by type
-poetry run canary list | tail -n +3 | awk -F'  +' '{print $3}' | sort | uniq -c | sort -rn
-```
-
-Update these locations in README.md:
-- "Ships with X+ payloads" in the intro paragraph
-- "X+ payloads targeting..." in the Payloads section
-- The payload type breakdown table (RCE, SSRF, Blind, Exfil, AI, Token counts)
 
 ### Testing New Payloads
 - Run single payload generation to verify syntax and structure
