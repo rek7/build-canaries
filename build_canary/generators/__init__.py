@@ -109,17 +109,13 @@ from . import opa
 
 # Security Scanners - DAST
 from . import nuclei
-from . import dastardly
 
-# Security Scanners - Additional
+# Security Scanners - Additional (auto-load configs only)
 from . import bearer
 from . import horusec
-from . import gosec
 from . import safety
-from . import clair
-from . import anchore
-from . import npm_audit
-from . import scorecard
+from . import anchore  # Contains syft and grype payloads
+from . import npm_audit  # Contains yarn-audit (Berry)
 
 # Testing Frameworks
 from . import jest
