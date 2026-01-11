@@ -27,7 +27,7 @@
 
 Any tool that clones, scans, builds, or processes a repository is a potential target. Build Canaries generates beacon payloads that exploit implicit build hooks, package scripts, and config files that trigger code execution or network requests. These are behaviors organizations integrate without fully understanding.
 
-Ships with a [comprehensive payload library](docs/payloads.md), validated with runtime tests to ensure they trigger. Point it at a target's documentation and it will autonomously crawl, identify coverage gaps, then generate and test missing payloads.
+Ships with a [comprehensive payload library](docs/payloads.md), bundled with runtime E2E tests that verify payloads actually trigger. Point it at a target's documentation and it will autonomously crawl, identify coverage gaps, then generate and test missing payloads.
 
 ## How It Works
 
