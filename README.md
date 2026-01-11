@@ -37,7 +37,7 @@ flowchart LR
         A1[/"Vendor Docs"/] --> A2["Identify supported ecosystems"]
         A2 --> A3["Find missing payloads"]
         A3 --> A4["AI generates payload"]
-        A4 --> A5{"Docker Test"}
+        A4 --> A5{"Test execution"}
         A5 -->|"Fail"| A4
     end
 
