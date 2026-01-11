@@ -32,25 +32,24 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 ## How It Works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph phase1 ["Discovery + Generation"]
-        direction TB
         A1[/"Target Docs"/]
         A2["Identify gaps"]
         A3[/"CLAUDE.md criteria"/]
         A4["AI generates payload"]
-        A1 --> A2 --> A3 --> A4
+        A1 --> A2
+        A2 --> A3
+        A3 --> A4
     end
 
     subgraph phase2 ["E2E Testing"]
-        direction TB
         T1["Docker runs tool"]
         T2{"Callback?"}
         T1 --> T2
     end
 
     subgraph phase3 ["Payload Library"]
-        direction TB
         B1[("349+ payloads")]
         B2["canary generate"]
         B3[/"package.json, ..."/]
@@ -58,13 +57,12 @@ flowchart LR
     end
 
     subgraph phase4 ["Deployment"]
-        direction TB
         C1["Push to target"]
         C2["Beacon received"]
         C1 --> C2
     end
 
-    A4 --> phase2
+    phase1 --> phase2
     T2 -->|"Refine"| A4
     T2 -->|"Pass"| phase3
     phase3 --> phase4
