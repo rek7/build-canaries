@@ -71,13 +71,57 @@ poetry run canary preview mytool-config --beacon test.oast.fun
 poetry run canary generate --beacon test.oast.fun --id mytool-config
 ```
 
-### 6. Regenerate the docs
+### 6. Add E2E tests (if applicable)
+
+For payloads targeting freely-available tools that can run in Docker (npm, pip, make, etc.), add an end-to-end test to verify the payload actually executes. **Skip E2E tests for AI payloads, paid services, IDE plugins, and CI/CD platforms.**
+
+Create a test in `tests/e2e/test_mytool.py`:
+
+```python
+import pytest
+from build_canary import GeneratorRegistry
+from .conftest import requires_docker, write_payload_files, DOCKER_TIMEOUT
+
+@pytest.fixture(scope="module")
+def mytool_image(docker_runner):
+    return docker_runner.build_image("mytool.Dockerfile")
+
+class TestMyToolPayload:
+    @requires_docker
+    def test_payload_triggers_callback(
+        self,
+        mytool_image,
+        docker_runner,
+        payload_dir,
+        test_beacon,
+        clear_callbacks,
+    ):
+        gen_class = GeneratorRegistry.get("mytool-config")
+        write_payload_files(payload_dir, gen_class, test_beacon)
+
+        docker_runner.run_payload(
+            mytool_image, payload_dir, "mytool build 2>&1 || true"
+        )
+
+        assert clear_callbacks.wait_for_callback("mytool-config-e2etest", timeout=5)
+```
+
+If no Dockerfile exists for your tool, create one in `tests/e2e/dockerfiles/mytool.Dockerfile`.
+
+Run E2E tests with:
+```bash
+poetry run pytest tests/e2e/ -v
+```
+
+See `CLAUDE.md` for detailed E2E testing guidelines.
+
+### 7. Regenerate the docs
 
 ```bash
 poetry run canary docs
 ```
 
-### 7. Submit a PR
+### 8. Submit a PR
 
 Include in your PR:
 - Clear description of the attack vector
@@ -132,6 +176,51 @@ These variables are available in all templates:
 | `name` | Payload name |
 
 You can add custom variables by overriding `get_template_context()`.
+
+## Development
+
+### Running Tests
+
+```bash
+# Unit tests (fast, no Docker required)
+poetry run pytest tests/test_generators.py
+
+# E2E tests (requires Docker)
+poetry run pytest tests/e2e/ -v
+
+# All tests
+poetry run pytest
+
+# Run tests for a specific tool
+poetry run pytest tests/e2e/test_npm.py -v
+```
+
+### How E2E Testing Works
+
+The E2E test suite verifies that payloads actually execute by running them in Docker containers and checking for HTTP callbacks. Both RCE and SSRF payloads are detected the same way:
+
+**Detection Mechanism:**
+1. A local HTTP callback server starts on port 18888
+2. Payloads are generated with beacon URLs pointing to `http://host.docker.internal:18888/{payload-id}`
+3. Docker containers mount the payload files and run the target tool
+4. The payload triggers an HTTP request (either via command execution or URL fetch)
+5. The callback server records incoming requests
+6. Tests verify the expected callback was received
+
+**RCE vs SSRF - Same Detection, Different Trigger:**
+
+| Type | How It Triggers | Example |
+|------|-----------------|---------|
+| **RCE** | Payload executes a command like `curl {beacon_url}` | `npm preinstall` script runs `curl http://...` |
+| **SSRF** | Tool fetches a URL embedded in config | `npm install` fetches from custom registry URL |
+
+Both result in HTTP requests to our callback server. The difference is *who* makes the request:
+- **RCE**: Our injected command makes the request
+- **SSRF**: The tool itself makes the request to a URL we control
+
+**Why Path-Based URLs:**
+
+Production payloads use subdomain-based URLs (e.g., `http://npm-preinstall-abc.oast.fun`) which require Interactsh's wildcard DNS. For E2E testing, we use path-based URLs (e.g., `http://host.docker.internal:18888/npm-preinstall-e2etest`) because Docker's `host.docker.internal` doesn't support wildcard subdomains.
 
 ## Reporting Vulnerabilities Found
 

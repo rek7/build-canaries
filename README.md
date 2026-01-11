@@ -27,39 +27,32 @@
 
 Any tool that clones, scans, builds, or processes a repository is a potential target. Build Canaries generates beacon payloads that exploit implicit build hooks, package scripts, and config files that trigger code execution or network requests. These are behaviors organizations integrate without fully understanding.
 
-Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target's documentation and it will autonomously crawl, identify coverage gaps, then generate and test missing payloads.
+Ships with a [comprehensive payload library](docs/payloads.md), bundled with runtime E2E tests that verify payloads actually trigger. Point it at a target's documentation and it will autonomously crawl, identify coverage gaps, then generate and test missing payloads.
 
 ## How It Works
 
 ```mermaid
 flowchart LR
-    subgraph phase1 [" "]
-        direction TB
-        A1[/"Target Docs"/]
-        A2["Identify attack surface"]
-        A3["Identify coverage gaps"]
-        A4["AI generates payloads"]
-        A1 --> A2 --> A3 --> A4
+    subgraph discover ["Discovery + Generation"]
+        A1[/"Vendor Docs"/] --> A2["Identify supported ecosystems"]
+        A2 --> A3["Find missing payloads"]
+        A3 --> A4["AI generates payload"]
+        A4 --> A5["Run target tool"]
+        A5 --> A6{"Callback?"}
+        A6 -->|"No"| A4
     end
 
-    subgraph phase2 [" "]
-        direction TB
-        B1[("Payload Library")]
-        B2["canary generate"]
-        B3[/"package.json, Makefile, ..."/]
-        B1 --> B2 --> B3
+    subgraph library ["Payload Library"]
+        B1[("Verified payloads")]
     end
 
-    subgraph phase3 [" "]
-        direction TB
-        C1["Push to target"]
-        C2["Target processes repo"]
-        C3["Beacon received"]
-        C1 --> C2 --> C3
+    subgraph deploy ["Deployment"]
+        C1[/"package.json, Makefile, ..."/] --> C2["Target processes repo"]
+        C2 --> C3(("Beacon"))
     end
 
-    phase1 -.->|optional| phase2
-    phase2 --> phase3
+    A6 -->|"Yes"| B1
+    B1 --> C1
 ```
 
 ## Origin
@@ -183,18 +176,9 @@ Build Canaries can also be used as a Python library for programmatic payload gen
 
 ## Payloads
 
-349 payloads targeting CI/CD, package managers, build tools, security scanners, IDEs, AI assistants, and more.
+Payloads target CI/CD, package managers, build tools, security scanners, IDEs, AI assistants, and more. Categories include RCE, SSRF, blind exfil, symlink attacks, prompt injection, and honeytokens.
 
-| Type | Count | Description |
-|------|-------|-------------|
-| RCE | 218 | Command/code execution via build hooks, scripts, configs |
-| SSRF | 88 | Server-side request forgery via registry URLs, callbacks |
-| Blind | 27 | Blind SSRF/exfil via DNS, remote includes |
-| Exfil | 26 | Data exfiltration via symlinks, env exposure |
-| AI | 14 | Prompt injection targeting AI coding assistants |
-| Token | 4 | Honeytokens for credential theft detection |
-
-See **[docs/payloads.md](docs/payloads.md)** for the full list.
+See **[docs/payloads.md](docs/payloads.md)** for the full list with counts and descriptions.
 
 ## Self-Hosting
 
@@ -202,4 +186,4 @@ For sensitive engagements, [self-host Interactsh](https://github.com/projectdisc
 
 ## Contributing
 
-See **[docs/contributing.md](docs/contributing.md)** for guidelines on adding payloads and generators.
+See **[docs/contributing.md](docs/contributing.md)** for guidelines on adding payloads, generators, and running tests.
