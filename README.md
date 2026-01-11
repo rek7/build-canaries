@@ -33,70 +33,43 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 
 ```mermaid
 flowchart LR
-    subgraph phase1 [" "]
+    subgraph phase1 ["Discovery"]
         direction TB
         A1[/"Target Docs"/]
-        A2["Identify attack surface"]
-        A3["Identify coverage gaps"]
-        A4["AI generates payloads"]
-        A1 --> A2 --> A3 --> A4
+        A2["Identify gaps"]
+        A3["AI generates payload"]
+        A1 --> A2 --> A3
     end
 
-    subgraph phase2 [" "]
+    subgraph phase2 ["E2E Testing"]
         direction TB
-        B1[("Payload Library")]
+        T1["Docker runs tool"]
+        T2{"Callback?"}
+        T1 --> T2
+    end
+
+    subgraph phase3 ["Payload Library"]
+        direction TB
+        B1[("349+ payloads")]
         B2["canary generate"]
-        B3[/"package.json, Makefile, ..."/]
+        B3[/"package.json, ..."/]
         B1 --> B2 --> B3
     end
 
-    subgraph phase3 [" "]
+    subgraph phase4 ["Deployment"]
         direction TB
         C1["Push to target"]
-        C2["Target processes repo"]
-        C3["Beacon received"]
-        C1 --> C2 --> C3
+        C2["Beacon received"]
+        C1 --> C2
     end
 
-    phase1 -.->|optional| phase2
-    phase2 --> phase3
+    phase1 --> phase2
+    T2 -->|No| phase1
+    T2 -->|Yes| phase3
+    phase3 --> phase4
 ```
 
-### Payload Development Lifecycle
-
-New payloads are automatically tested before being added to the library:
-
-```mermaid
-flowchart LR
-    subgraph dev ["Development"]
-        direction TB
-        D1[/"CLAUDE.md guidelines"/]
-        D2["Create generator"]
-        D3["Create template"]
-        D1 --> D2 --> D3
-    end
-
-    subgraph test ["E2E Testing"]
-        direction TB
-        T1["Docker container"]
-        T2["Run target tool"]
-        T3["HTTP callback received?"]
-        T1 --> T2 --> T3
-    end
-
-    subgraph result [" "]
-        direction TB
-        R1{"Pass?"}
-        R2["Add to library"]
-        R3["Fix payload"]
-        R1 -->|Yes| R2
-        R1 -->|No| R3
-    end
-
-    dev --> test
-    test --> result
-    R3 -.-> dev
-```
+New payloads are auto-tested in Docker before being added to the library. Failed tests loop back for refinement.
 
 ## Origin
 
