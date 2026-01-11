@@ -62,6 +62,42 @@ flowchart LR
     phase2 --> phase3
 ```
 
+### Payload Development Lifecycle
+
+New payloads are automatically tested before being added to the library:
+
+```mermaid
+flowchart LR
+    subgraph dev ["Development"]
+        direction TB
+        D1[/"CLAUDE.md guidelines"/]
+        D2["Create generator"]
+        D3["Create template"]
+        D1 --> D2 --> D3
+    end
+
+    subgraph test ["E2E Testing"]
+        direction TB
+        T1["Docker container"]
+        T2["Run target tool"]
+        T3["HTTP callback received?"]
+        T1 --> T2 --> T3
+    end
+
+    subgraph result [" "]
+        direction TB
+        R1{"Pass?"}
+        R2["Add to library"]
+        R3["Fix payload"]
+        R1 -->|Yes| R2
+        R1 -->|No| R3
+    end
+
+    dev --> test
+    test --> result
+    R3 -.-> dev
+```
+
 ## Origin
 
 Build Canaries was created at [ZeroPath](https://zeropath.com) after we caught an attempted attack against our SAST platform. We built this tool to systematically test our own infrastructure and discovered that many common dev tools (package managers, linters, even other security scanners) would execute code or make network requests when processing untrusted repositories. We expanded the tool well beyond our internal needs to cover the full range of repository processing risks.
