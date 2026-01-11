@@ -42,7 +42,7 @@ flowchart LR
     end
 
     subgraph library ["Payload Library"]
-        B1[("349+ payloads")]
+        B1[("Verified payloads")]
     end
 
     subgraph deploy ["Deployment"]
