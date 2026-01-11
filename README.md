@@ -32,7 +32,7 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 ## How It Works
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph phase1 ["Discovery + Generation"]
         A1[/"Target Docs"/]
         A2["Identify gaps"]
