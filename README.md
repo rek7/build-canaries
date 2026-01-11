@@ -33,23 +33,24 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 
 ```mermaid
 flowchart LR
-    subgraph discover ["canary discover"]
-        A1[/"Vendor Docs"/] --> A2["Gap Analysis"]
-        A2 --> A3["AI + CLAUDE.md"]
-        A3 --> A4{"Docker Test"}
-        A4 -->|"Fail"| A3
+    subgraph discover ["Discovery + Generation"]
+        A1[/"Vendor Docs"/] --> A2["Identify supported ecosystems"]
+        A2 --> A3["Find missing payloads"]
+        A3 --> A4["AI generates payload"]
+        A4 --> A5{"Docker Test"}
+        A5 -->|"Fail"| A4
     end
 
     subgraph library ["Payload Library"]
         B1[("349+ payloads")]
     end
 
-    subgraph deploy ["canary generate → Deploy"]
-        C1[/"package.json, Makefile, ..."/] --> C2["Push to target"]
+    subgraph deploy ["Deployment"]
+        C1[/"package.json, Makefile, ..."/] --> C2["Target processes repo"]
         C2 --> C3(("Beacon"))
     end
 
-    A4 -->|"Pass"| B1
+    A5 -->|"Pass"| B1
     B1 --> C1
 ```
 
