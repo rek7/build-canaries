@@ -6,10 +6,9 @@ This module provides fixtures for:
 - Docker container execution
 - Payload generation with test beacons
 """
-import os
-import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Generator, Optional
 
@@ -28,8 +27,63 @@ CALLBACK_PORT = 18888
 # Timeout for Docker operations (seconds)
 DOCKER_TIMEOUT = 60
 
+# Host that Docker containers use to reach the host machine
+DOCKER_HOST = "host.docker.internal"
+
 # Load generators at module level
 load_generators()
+
+
+@dataclass
+class E2EBeaconConfig:
+    """
+    Beacon configuration for E2E testing that uses path-based URLs.
+
+    Unlike the production BeaconConfig which uses subdomain-based URLs
+    (e.g., http://npm-preinstall-abc.oast.fun), this uses path-based URLs
+    (e.g., http://host.docker.internal:18888/npm-preinstall-e2etest).
+
+    This avoids DNS resolution issues since host.docker.internal doesn't
+    support wildcard subdomains.
+    """
+
+    host: str
+    port: int
+    run_id: str = "e2etest"
+    scheme: str = "http"
+    # Symlink extension (for compatibility with BeaconConfig)
+    symlink_ext: str = ""
+
+    @property
+    def base_url(self) -> str:
+        """Base URL for the callback server."""
+        return f"{self.scheme}://{self.host}:{self.port}"
+
+    def url(self, category: str, trigger: str) -> str:
+        """
+        Generate a path-based beacon URL.
+
+        Returns URL like: http://host.docker.internal:18888/npm-preinstall-e2etest
+        """
+        return f"{self.base_url}/{category}-{trigger}-{self.run_id}"
+
+    def dns(self, category: str, trigger: str) -> str:
+        """
+        Generate beacon as hostname (for compatibility).
+
+        For path-based URLs, we still need to return something usable.
+        Returns the base host which will resolve correctly.
+        """
+        return f"{self.host}:{self.port}"
+
+    def cmd(self, category: str, trigger: str) -> str:
+        """
+        Generate command that makes HTTP request to callback server.
+
+        Uses path-based URL that Docker containers can resolve.
+        """
+        url = self.url(category, trigger)
+        return f"curl -s -o /dev/null {url} || wget -q -O /dev/null {url} || true"
 
 
 @pytest.fixture(scope="session")
@@ -59,18 +113,19 @@ def clear_callbacks(callback_server: CallbackServer) -> Generator[CallbackServer
 
 
 @pytest.fixture
-def test_beacon(callback_server: CallbackServer) -> BeaconConfig:
+def test_beacon(callback_server: CallbackServer) -> E2EBeaconConfig:
     """
-    Create a BeaconConfig that routes callbacks to the test server.
+    Create an E2EBeaconConfig that routes callbacks to the test server.
 
-    The beacon uses host.docker.internal to allow Docker containers
-    to reach the callback server running on the host.
+    Uses path-based URLs (not subdomain-based) because Docker's
+    host.docker.internal doesn't support wildcard DNS.
+
+    Example URL: http://host.docker.internal:18888/npm-preinstall-e2etest
     """
-    return BeaconConfig(
-        base_domain=f"host.docker.internal:{CALLBACK_PORT}",
+    return E2EBeaconConfig(
+        host=DOCKER_HOST,
+        port=CALLBACK_PORT,
         run_id="e2etest",
-        command="curl -s -o /dev/null {url} || wget -q -O /dev/null {url} || true",
-        scheme="http",
     )
 
 
@@ -220,14 +275,14 @@ def docker_runner() -> Generator[DockerRunner, None, None]:
     #     runner.cleanup_image(tag)
 
 
-def write_payload_files(payload_dir: Path, generator, beacon: BeaconConfig) -> list[Path]:
+def write_payload_files(payload_dir: Path, generator, beacon) -> list[Path]:
     """
     Generate and write payload files to a directory.
 
     Args:
         payload_dir: Directory to write files to
         generator: Generator instance or class
-        beacon: BeaconConfig for the payload
+        beacon: BeaconConfig or E2EBeaconConfig for the payload
 
     Returns:
         List of paths to written files
@@ -260,7 +315,7 @@ def write_payload_files(payload_dir: Path, generator, beacon: BeaconConfig) -> l
 
 
 @pytest.fixture
-def write_payload(payload_dir: Path, test_beacon: BeaconConfig):
+def write_payload(payload_dir: Path, test_beacon: E2EBeaconConfig):
     """
     Factory fixture for writing payload files.
 

@@ -177,6 +177,51 @@ These variables are available in all templates:
 
 You can add custom variables by overriding `get_template_context()`.
 
+## Development
+
+### Running Tests
+
+```bash
+# Unit tests (fast, no Docker required)
+poetry run pytest tests/test_generators.py
+
+# E2E tests (requires Docker)
+poetry run pytest tests/e2e/ -v
+
+# All tests
+poetry run pytest
+
+# Run tests for a specific tool
+poetry run pytest tests/e2e/test_npm.py -v
+```
+
+### How E2E Testing Works
+
+The E2E test suite verifies that payloads actually execute by running them in Docker containers and checking for HTTP callbacks. Both RCE and SSRF payloads are detected the same way:
+
+**Detection Mechanism:**
+1. A local HTTP callback server starts on port 18888
+2. Payloads are generated with beacon URLs pointing to `http://host.docker.internal:18888/{payload-id}`
+3. Docker containers mount the payload files and run the target tool
+4. The payload triggers an HTTP request (either via command execution or URL fetch)
+5. The callback server records incoming requests
+6. Tests verify the expected callback was received
+
+**RCE vs SSRF - Same Detection, Different Trigger:**
+
+| Type | How It Triggers | Example |
+|------|-----------------|---------|
+| **RCE** | Payload executes a command like `curl {beacon_url}` | `npm preinstall` script runs `curl http://...` |
+| **SSRF** | Tool fetches a URL embedded in config | `npm install` fetches from custom registry URL |
+
+Both result in HTTP requests to our callback server. The difference is *who* makes the request:
+- **RCE**: Our injected command makes the request
+- **SSRF**: The tool itself makes the request to a URL we control
+
+**Why Path-Based URLs:**
+
+Production payloads use subdomain-based URLs (e.g., `http://npm-preinstall-abc.oast.fun`) which require Interactsh's wildcard DNS. For E2E testing, we use path-based URLs (e.g., `http://host.docker.internal:18888/npm-preinstall-e2etest`) because Docker's `host.docker.internal` doesn't support wildcard subdomains.
+
 ## Reporting Vulnerabilities Found
 
 If you use Build Canaries to find a vulnerability in a real system:
