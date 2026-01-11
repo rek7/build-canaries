@@ -62,10 +62,10 @@ flowchart TB
         C1 --> C2
     end
 
-    phase1 --> phase2
+    A4 --> T1
     T2 -->|"Refine"| A4
-    T2 -->|"Pass"| phase3
-    phase3 --> phase4
+    T2 -->|"Pass"| B1
+    B3 --> C1
 ```
 
 New payloads follow [CLAUDE.md](CLAUDE.md) guidelines and are auto-tested in Docker. Failed tests loop back for refinement until the callback is received.
