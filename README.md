@@ -37,8 +37,9 @@ flowchart LR
         A1[/"Vendor Docs"/] --> A2["Identify supported ecosystems"]
         A2 --> A3["Find missing payloads"]
         A3 --> A4["AI generates payload"]
-        A4 --> A5{"Callback received?"}
-        A5 -->|"Fail"| A4
+        A4 --> A5["Run target tool"]
+        A5 --> A6{"Callback?"}
+        A6 -->|"No"| A4
     end
 
     subgraph library ["Payload Library"]
@@ -50,11 +51,9 @@ flowchart LR
         C2 --> C3(("Beacon"))
     end
 
-    A5 -->|"Pass"| B1
+    A6 -->|"Yes"| B1
     B1 --> C1
 ```
-
-New payloads follow [CLAUDE.md](CLAUDE.md) guidelines and are auto-tested in Docker. Failed tests loop back for refinement until the callback is received.
 
 ## Origin
 
