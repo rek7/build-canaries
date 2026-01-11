@@ -32,33 +32,13 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 ## How It Works
 
 ```mermaid
-flowchart LR
-    subgraph phase1 ["Discovery + Generation"]
-        direction TB
-        A1[/"Target Docs"/] --> A2["Identify gaps"]
-        A2 --> A3[/"CLAUDE.md criteria"/]
-        A3 --> A4["AI generates payload"]
-    end
-
-    subgraph phase2 ["E2E Testing"]
-        direction TB
-        T1["Docker runs tool"] --> T2{"Callback?"}
-    end
-
-    subgraph phase3 ["Payload Library"]
-        direction TB
-        B1[("349+ payloads")] --> B2["canary generate"] --> B3[/"package.json, ..."/]
-    end
-
-    subgraph phase4 ["Deployment"]
-        direction TB
-        C1["Push to target"] --> C2["Beacon received"]
-    end
-
-    A4 --> T1
-    T2 -->|"Refine"| A4
-    T2 -->|"Pass"| B1
-    B3 --> C1
+flowchart TD
+    A1[/"Target Docs"/] --> A2["Identify gaps"] --> A3["AI generates payload"]
+    A3 --> T1["Docker runs tool"] --> T2{"Callback?"}
+    T2 -->|"Fail"| A3
+    T2 -->|"Pass"| B1[("Payload Library")]
+    B1 --> B2["canary generate"] --> B3[/"package.json, ..."/]
+    B3 --> C1["Push to target"] --> C2["Beacon received"]
 ```
 
 New payloads follow [CLAUDE.md](CLAUDE.md) guidelines and are auto-tested in Docker. Failed tests loop back for refinement until the callback is received.
