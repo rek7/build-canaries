@@ -416,6 +416,53 @@ class TestConflictDetection:
             # Just verify we can detect them
             assert len(conflicts) > 0
 
+    def test_no_same_category_conflicts_without_combined(self, all_generators, beacon):
+        """Non-combined payloads in the same category should not conflict without a combined payload.
+
+        If two non-combined payloads in the same category write to the same file,
+        there should be a combined payload in that category that covers the same path.
+        Otherwise, one payload will be silently dropped.
+
+        Conflicts between different categories are allowed (e.g., npm and ai both
+        writing to package.json) as users pick one ecosystem.
+        """
+        # Build map of path -> [(gen_id, category, is_combined)]
+        path_to_generators = {}
+        for gen_class in all_generators:
+            gen = gen_class(beacon)
+            is_combined = "combined" in gen_class.tags
+            files = gen.generate()
+            for f in files:
+                if f.path not in path_to_generators:
+                    path_to_generators[f.path] = []
+                path_to_generators[f.path].append((gen.id, gen_class.category, is_combined))
+
+        # Find paths where multiple non-combined payloads from the same category conflict
+        # AND no combined payload from that category covers the path
+        errors = []
+        for path, generators in path_to_generators.items():
+            # Group by category
+            category_combined = {}  # category -> has_combined
+            category_payloads = {}  # category -> [non_combined_payloads]
+
+            for gen_id, category, is_combined in generators:
+                if is_combined:
+                    category_combined[category] = True
+                else:
+                    if category not in category_payloads:
+                        category_payloads[category] = []
+                    category_payloads[category].append(gen_id)
+
+            # Check for same-category conflicts without a combined payload
+            for category, payloads in category_payloads.items():
+                if len(payloads) > 1 and not category_combined.get(category, False):
+                    errors.append(f"  {path} ({category}): {', '.join(payloads)}")
+
+        assert not errors, (
+            f"Found same-category conflicts without a combined payload:\n" + "\n".join(errors) +
+            "\n\nFix by creating a combined payload that covers this path."
+        )
+
     def test_combined_payloads_have_combined_tag(self, all_generators, beacon):
         """Combined payloads should have 'combined' tag."""
         for gen_class in all_generators:
