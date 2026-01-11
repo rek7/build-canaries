@@ -49,6 +49,115 @@ Update these locations in README.md:
 - Run full payload generation mode to confirm no regressions
 - Validate all existing trigger capabilities still work
 
+### E2E Testing with Docker
+
+For payloads that meet the following criteria, **you must create a Docker-based E2E test**:
+- RCE or SSRF payloads (not AI/prompt injection)
+- Does not require paid services or accounts (e.g., skip Snyk, SonarQube)
+- Does not require IDE/CI environment (e.g., skip VS Code, GitHub Actions)
+- Tool is freely available and can run in a Docker container
+
+#### When to Create E2E Tests
+Create Docker-based E2E tests for:
+- Package managers: npm, pip, cargo, composer, gem, etc.
+- Build systems: make, cmake, gradle, maven, etc.
+- Version managers: asdf, mise, etc.
+- Config parsers that execute code: .envrc, git hooks, etc.
+
+Skip E2E tests for:
+- AI/prompt injection payloads
+- Symlink/exfiltration payloads (test the mechanism, not execution)
+- Honeytokens (credential detection, not code execution)
+- Paid services (Snyk, SonarQube cloud, etc.)
+- IDE-specific payloads (VS Code, JetBrains)
+- CI/CD payloads (GitHub Actions, GitLab CI, etc.)
+
+#### E2E Test Structure
+Tests live in `tests/e2e/` with the following structure:
+```
+tests/e2e/
+├── conftest.py           # Shared fixtures (callback server, Docker runner)
+├── callback_server.py    # HTTP server for callback detection
+├── dockerfiles/          # Dockerfiles for each tool
+│   ├── npm.Dockerfile
+│   ├── pip.Dockerfile
+│   └── ...
+├── test_npm.py          # Tests for npm payloads
+├── test_pip.py          # Tests for pip payloads
+└── ...
+```
+
+#### Creating a New E2E Test
+
+1. **Create Dockerfile** (if needed) in `tests/e2e/dockerfiles/`:
+```dockerfile
+# tests/e2e/dockerfiles/mytool.Dockerfile
+FROM base-image:version
+
+# Install curl/wget for callbacks
+RUN apk add --no-cache curl wget git
+
+WORKDIR /workspace
+CMD ["sh"]
+```
+
+2. **Create test file** in `tests/e2e/test_mytool.py`:
+```python
+import pytest
+from build_canary import GeneratorRegistry
+from .conftest import requires_docker, write_payload_files, DOCKER_TIMEOUT
+
+@pytest.fixture(scope="module")
+def mytool_image(docker_runner):
+    return docker_runner.build_image("mytool.Dockerfile")
+
+class TestMyToolPayload:
+    @requires_docker
+    def test_payload_triggers_callback(
+        self,
+        mytool_image,
+        docker_runner,
+        payload_dir,
+        test_beacon,
+        clear_callbacks,
+    ):
+        gen_class = GeneratorRegistry.get("mytool-payload")
+        assert gen_class is not None
+
+        write_payload_files(payload_dir, gen_class, test_beacon)
+
+        result = docker_runner.run_payload(
+            mytool_image,
+            payload_dir,
+            "mytool command 2>&1 || true",
+            timeout=DOCKER_TIMEOUT,
+        )
+
+        assert clear_callbacks.wait_for_callback(
+            "mytool-payload-e2etest",
+            timeout=5,
+        ), f"Callback not received. Output: {result.stdout}"
+```
+
+3. **Run the E2E tests**:
+```bash
+# Run all E2E tests
+poetry run pytest tests/e2e/ -v
+
+# Run specific test file
+poetry run pytest tests/e2e/test_mytool.py -v
+
+# Skip E2E tests (unit tests only)
+poetry run pytest tests/ --ignore=tests/e2e/
+```
+
+#### How Callback Detection Works
+1. A local HTTP server starts on port 18888
+2. Payloads are generated with beacon URLs pointing to `host.docker.internal:18888`
+3. Docker containers run the tool, which executes the payload
+4. The payload makes an HTTP request to the callback server
+5. Tests verify the expected callback was received
+
 ## Core Engine Changes
 
 - Update CLI flags if behavior changes affect the interface

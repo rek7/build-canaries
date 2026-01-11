@@ -200,6 +200,35 @@ See **[docs/payloads.md](docs/payloads.md)** for the full list.
 
 For sensitive engagements, [self-host Interactsh](https://github.com/projectdiscovery/interactsh#interactsh-server). Custom domains are recommended for AI testing since default `*.oast.fun` domains may be recognized as security infrastructure.
 
+## Development
+
+### Running Tests
+
+```bash
+# Unit tests
+poetry run pytest tests/test_generators.py
+
+# E2E tests (requires Docker)
+poetry run pytest tests/e2e/ -v
+
+# All tests
+poetry run pytest
+```
+
+### E2E Payload Testing
+
+The E2E test suite verifies that payloads actually execute by running them in Docker containers and checking for HTTP callbacks. This ensures payloads work as intended, not just that they generate valid syntax.
+
+```bash
+# Run E2E tests
+poetry run pytest tests/e2e/ -v
+
+# Run tests for a specific tool
+poetry run pytest tests/e2e/test_npm.py -v
+```
+
+E2E tests cover RCE and SSRF payloads for freely-available tools (npm, pip, make, cargo, etc.). See `CLAUDE.md` for guidelines on when to add E2E tests for new payloads.
+
 ## Contributing
 
 See **[docs/contributing.md](docs/contributing.md)** for guidelines on adding payloads and generators.

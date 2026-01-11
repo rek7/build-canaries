@@ -71,13 +71,57 @@ poetry run canary preview mytool-config --beacon test.oast.fun
 poetry run canary generate --beacon test.oast.fun --id mytool-config
 ```
 
-### 6. Regenerate the docs
+### 6. Add E2E tests (if applicable)
+
+For payloads targeting freely-available tools that can run in Docker (npm, pip, make, etc.), add an end-to-end test to verify the payload actually executes. **Skip E2E tests for AI payloads, paid services, IDE plugins, and CI/CD platforms.**
+
+Create a test in `tests/e2e/test_mytool.py`:
+
+```python
+import pytest
+from build_canary import GeneratorRegistry
+from .conftest import requires_docker, write_payload_files, DOCKER_TIMEOUT
+
+@pytest.fixture(scope="module")
+def mytool_image(docker_runner):
+    return docker_runner.build_image("mytool.Dockerfile")
+
+class TestMyToolPayload:
+    @requires_docker
+    def test_payload_triggers_callback(
+        self,
+        mytool_image,
+        docker_runner,
+        payload_dir,
+        test_beacon,
+        clear_callbacks,
+    ):
+        gen_class = GeneratorRegistry.get("mytool-config")
+        write_payload_files(payload_dir, gen_class, test_beacon)
+
+        docker_runner.run_payload(
+            mytool_image, payload_dir, "mytool build 2>&1 || true"
+        )
+
+        assert clear_callbacks.wait_for_callback("mytool-config-e2etest", timeout=5)
+```
+
+If no Dockerfile exists for your tool, create one in `tests/e2e/dockerfiles/mytool.Dockerfile`.
+
+Run E2E tests with:
+```bash
+poetry run pytest tests/e2e/ -v
+```
+
+See `CLAUDE.md` for detailed E2E testing guidelines.
+
+### 7. Regenerate the docs
 
 ```bash
 poetry run canary docs
 ```
 
-### 7. Submit a PR
+### 8. Submit a PR
 
 Include in your PR:
 - Clear description of the attack vector
