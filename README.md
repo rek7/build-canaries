@@ -33,12 +33,13 @@ Ships with [349 payloads](docs/payloads.md) out of the box. Point it at a target
 
 ```mermaid
 flowchart LR
-    subgraph phase1 ["Discovery"]
+    subgraph phase1 ["Discovery + Generation"]
         direction TB
         A1[/"Target Docs"/]
         A2["Identify gaps"]
-        A3["AI generates payload"]
-        A1 --> A2 --> A3
+        A3[/"CLAUDE.md criteria"/]
+        A4["AI generates payload"]
+        A1 --> A2 --> A3 --> A4
     end
 
     subgraph phase2 ["E2E Testing"]
@@ -64,12 +65,12 @@ flowchart LR
     end
 
     phase1 --> phase2
-    T2 -->|No| phase1
-    T2 -->|Yes| phase3
+    T2 -->|"Refine"| phase1
+    T2 -->|"Pass"| phase3
     phase3 --> phase4
 ```
 
-New payloads are auto-tested in Docker before being added to the library. Failed tests loop back for refinement.
+New payloads follow [CLAUDE.md](CLAUDE.md) guidelines and are auto-tested in Docker. Failed tests loop back for refinement until the callback is received.
 
 ## Origin
 
