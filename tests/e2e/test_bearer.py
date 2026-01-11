@@ -21,11 +21,11 @@ def bearer_image(docker_runner):
     return docker_runner.build_image("bearer.Dockerfile")
 
 
-class TestBearerCustomRule:
-    """Test Bearer custom rule payload."""
+class TestBearerCombined:
+    """Test Bearer combined payload (auto-loads .bearer.yml)."""
 
     @requires_docker
-    def test_custom_rule_references_external_url(
+    def test_bearer_combined_ssrf(
         self,
         bearer_image,
         docker_runner,
@@ -33,52 +33,22 @@ class TestBearerCustomRule:
         test_beacon,
         clear_callbacks,
     ):
-        """Bearer scan with custom rule should reference external URLs."""
-        gen_class = GeneratorRegistry.get("bearer-rule")
-        assert gen_class is not None, "bearer-rule generator not found"
+        """Bearer with default config triggers SSRF via external references."""
+        gen_class = GeneratorRegistry.get("bearer-combined")
+        assert gen_class is not None, "bearer-combined generator not found"
 
         write_payload_files(payload_dir, gen_class, test_beacon)
 
-        # Run bearer scan - it will process the custom rules
+        # Run bearer scan - it will auto-load .bearer.yml
         result = docker_runner.run_payload(
             bearer_image,
             payload_dir,
-            "bearer scan . --config-file .bearer.yml 2>&1 || true",
+            "bearer scan . 2>&1 || true",
             timeout=DOCKER_TIMEOUT,
         )
 
-        # Bearer processes the rule files which contain external references
-        # The callback may or may not trigger depending on Bearer's behavior
-        # We're testing that the payload is processed without errors
-        assert result.returncode is not None, "Bearer command should complete"
-
-
-class TestBearerSSRF:
-    """Test Bearer SSRF payload."""
-
-    @requires_docker
-    def test_bearer_config_external_reference(
-        self,
-        bearer_image,
-        docker_runner,
-        payload_dir,
-        test_beacon,
-        clear_callbacks,
-    ):
-        """Bearer scan with external config references."""
-        gen_class = GeneratorRegistry.get("bearer-ssrf")
-        assert gen_class is not None, "bearer-ssrf generator not found"
-
-        write_payload_files(payload_dir, gen_class, test_beacon)
-
-        # Create a minimal file for Bearer to scan
-        (payload_dir / "test.py").write_text("password = 'secret123'")
-
-        result = docker_runner.run_payload(
-            bearer_image,
-            payload_dir,
-            "bearer scan . --config-file .bearer.yml 2>&1 || true",
-            timeout=DOCKER_TIMEOUT,
-        )
-
-        assert result.returncode is not None, "Bearer command should complete"
+        # Bearer will attempt to contact the configured external URLs
+        assert clear_callbacks.wait_for_callback(
+            "bearer-combined-e2etest",
+            timeout=10,
+        ), f"Expected SSRF callback not received. Docker output: {result.stdout} {result.stderr}"
