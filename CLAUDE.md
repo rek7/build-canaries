@@ -79,7 +79,7 @@ Create Docker-based E2E tests for:
 - Build systems: make, cmake, gradle, maven, etc.
 - Version managers: asdf, mise, etc.
 - Config parsers that execute code: .envrc, git hooks, etc.
-- **Free security scanners**: trivy, semgrep, grype, gitleaks, trufflehog, hadolint, checkov, tfsec, terrascan, kubescape, kics, conftest, opa, polaris, bandit, brakeman, detect-secrets
+- **Free security scanners**: trivy, semgrep, grype, gitleaks, trufflehog, hadolint, checkov, tfsec, terrascan, kubescape, kics, conftest, opa, polaris, bandit, brakeman, detect-secrets, bearer, horusec, safety, syft
 - Any tool with SSRF payloads (custom registry URLs, remote configs, webhooks, etc.)
 
 Skip E2E tests for:
