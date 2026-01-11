@@ -109,6 +109,17 @@ from . import opa
 
 # Security Scanners - DAST
 from . import nuclei
+from . import dastardly
+
+# Security Scanners - Additional
+from . import bearer
+from . import horusec
+from . import gosec
+from . import safety
+from . import clair
+from . import anchore
+from . import npm_audit
+from . import scorecard
 
 # Testing Frameworks
 from . import jest

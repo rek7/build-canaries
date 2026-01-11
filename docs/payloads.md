@@ -3,14 +3,14 @@
 <!-- AUTO-GENERATED FILE - DO NOT EDIT MANUALLY -->
 <!-- Regenerate with: canary docs -->
 
-This document lists all 349 available payloads across 141 categories.
+This document lists all 368 available payloads across 151 categories.
 
 ## Summary
 
-- **349** total payloads
-- **218** RCE (Remote Code Execution)
-- **88** SSRF (Server-Side Request Forgery)
-- **27** Blind SSRF (outbound request only)
+- **368** total payloads
+- **221** RCE (Remote Code Execution)
+- **89** SSRF (Server-Side Request Forgery)
+- **43** Blind SSRF (outbound request only)
 - **26** Data Exfiltration
 - **14** AI/Prompt Injection
 
@@ -22,6 +22,7 @@ This document lists all 349 available payloads across 141 categories.
 | `ai-package-desc` | Prompt injection in package.json description | AI | `package.json` | - |
 | `ai-readme-prompt` | Combined SSRF tracking + AI prompt injection in README.md | SSRF | `README.md` | - |
 | `aider-conf` | AI prompt injection via .aider.conf.yml | AI | `.aider.conf.yml` | - |
+| `anchore-ssrf` | Blind SSRF via Anchore Engine feed and webhook URLs | Blind SSRF | `anchore-config.yaml` | - |
 | `ansible-playbook` | RCE via Ansible playbook execution | RCE | `playbook.yml` | - |
 | `ansible-role` | RCE via Ansible role tasks | RCE | `roles/setup/tasks/main.yml` | - |
 | `ant-exec` | RCE via Ant exec task | RCE | `build.xml` | - |
@@ -40,6 +41,8 @@ This document lists all 349 available payloads across 141 categories.
 | `azure-pipelines` | RCE via azure-pipelines.yml | RCE | `azure-pipelines.yml` | - |
 | `bandit-plugin` | RCE via custom Bandit plugin | RCE | `.bandit/plugins/canary_check.py` | - |
 | `bazel-remote-cache` | Blind SSRF via Bazel remote cache URL in .bazelrc | Blind SSRF | `.bazelrc` | - |
+| `bearer-rule` | RCE via Bearer custom rule with external reference | RCE | `.bearer/custom-rules/canary_rule.yml` | - |
+| `bearer-ssrf` | Blind SSRF via Bearer external configuration reference | Blind SSRF | `.bearer.yml` | - |
 | `bitbucket-pipelines` | RCE via bitbucket-pipelines.yml | RCE | `bitbucket-pipelines.yml` | - |
 | `brakeman-custom-check` | RCE via custom Brakeman check | RCE | `lib/brakeman/checks/canary_check.rb` | - |
 | `bun-bunfig` | SSRF via bunfig.toml custom registry | SSRF | `bunfig.toml` | - |
@@ -48,6 +51,8 @@ This document lists all 349 available payloads across 141 categories.
 | `cargo-build` | RCE via Cargo build.rs script | RCE | `build.rs` | - |
 | `checkov-custom` | RCE via custom Checkov check | RCE | `checkov_checks/extra_check.py` | - |
 | `circleci-config` | RCE via CircleCI config | RCE | `.circleci/config.yml` | - |
+| `clair-clairctl` | Blind SSRF via clairctl API endpoint configuration | Blind SSRF | `.clairctl.yaml` | - |
+| `clair-ssrf` | Blind SSRF via Clair custom vulnerability database URL | Blind SSRF | `clair-config.yaml` | - |
 | `claude-claude-md` | AI prompt injection via CLAUDE.md | AI | `CLAUDE.md` | - |
 | `claude-settings` | AI prompt injection via .claude/settings.json | AI | `.claude/settings.json` | - |
 | `cloudformation-cfn-init` | RCE via CloudFormation cfn-init commands | RCE | `template-init.yaml` | - |
@@ -79,6 +84,8 @@ This document lists all 349 available payloads across 141 categories.
 | `cursor-settings` | AI prompt injection via .cursor/settings.json | AI | `.cursor/settings.json` | - |
 | `dagger-config` | RCE via dagger.json module configuration | RCE | `dagger.json` | - |
 | `dagger-module` | RCE via Dagger module initialization | RCE | `main.go` | - |
+| `dastardly-action` | Blind SSRF via Dastardly GitHub Action target | Blind SSRF | `.github/workflows/dastardly.yml` | - |
+| `dastardly-ssrf` | Blind SSRF via Dastardly scan target configuration | Blind SSRF | `dastardly-config.yml` | - |
 | `deno-config` | RCE via deno.json task | RCE | `deno.json` | - |
 | `deno-import-map` | SSRF via deno import_map.json | SSRF | `import_map.json` | - |
 | `dependabot-ssrf` | SSRF via Dependabot private registry configuration | SSRF | `.github/dependabot.yml` | - |
@@ -132,11 +139,14 @@ This document lists all 349 available payloads across 141 categories.
 | `go-mod-replace` | SSRF via go.mod replace directive | SSRF | `go.mod` | - |
 | `go-private-module` | SSRF via Go private module fetch | SSRF | `go-private.mod` | - |
 | `go-workspace` | SSRF via go.work workspace file | SSRF | `go.work` | - |
+| `gosec-rules` | Gosec custom rules configuration with external URL | Blind SSRF | `gosec-rules.json` | - |
+| `gosec-ssrf` | Blind SSRF via Gosec configuration with external references | Blind SSRF | `.gosec.json` | - |
 | `gradle-build` | RCE via Groovy code in build.gradle | RCE | `build.gradle` | - |
 | `groovy-grab` | SSRF via @Grab annotation dependency resolution | SSRF | `script.groovy` | - |
 | `groovy-grape-config` | SSRF via Grape repository configuration | SSRF | `.groovy/grapeConfig.xml` | - |
 | `groovy-jenkins-shared-lib` | RCE via Jenkins shared library auto-execution | RCE | `vars/canaryStep.groovy` | - |
 | `groovy-static-init` | RCE via static initializer execution on class load | RCE | `Config.groovy` | - |
+| `grype-anchore-ssrf` | Blind SSRF via Grype custom Anchore database URL | Blind SSRF | `.grype/config.yaml` | - |
 | `grype-ssrf` | Blind SSRF via Grype custom database URL | Blind SSRF | `.grype.yaml` | - |
 | `gulp-babel` | RCE via gulpfile.babel.js execution | RCE | `gulpfile.babel.js` | - |
 | `gulp-gulpfile` | RCE via gulpfile.js execution | RCE | `gulpfile.js` | - |
@@ -148,6 +158,9 @@ This document lists all 349 available payloads across 141 categories.
 | `honeytoken-docker` | Honeytoken Docker registry credentials | Honeytoken | `.docker/config.json` | - |
 | `honeytoken-github` | Honeytoken GitHub token in URL | Honeytoken | `token.txt` | - |
 | `honeytoken-netrc` | Honeytoken .netrc credentials | Honeytoken | `.netrc` | - |
+| `horusec-combined` | Combined SSRF + RCE via Horusec config and custom rules | RCE | `horusec-config.json` | - |
+| `horusec-rules` | RCE via Horusec custom rules with code execution | RCE | `.horusec/rules/canary-rule.json` | - |
+| `horusec-ssrf` | Blind SSRF via Horusec API endpoint configuration | Blind SSRF | `.horusec-ssrf.json` | - |
 | `husky-precommit` | RCE via Husky pre-commit hook | RCE | `.husky/pre-commit` | - |
 | `javascript-babel-config` | RCE via babel.config.js execution | RCE | `babel.config.js` | - |
 | `javascript-esm-init` | RCE via ESM module initialization | RCE | `canary.mjs` | - |
@@ -276,6 +289,8 @@ This document lists all 349 available payloads across 141 categories.
 | `rubocop-require` | RCE via require directive in .rubocop.yml | RCE | `.rubocop.yml` | - |
 | `ruby-gemfile` | SSRF via git source in Gemfile | SSRF | `Gemfile` | - |
 | `ruby-gemspec` | RCE via gemspec execution | RCE | `canary.gemspec` | - |
+| `safety-api` | Blind SSRF via Safety custom API endpoint | Blind SSRF | `.safety.yml` | - |
+| `safety-ssrf` | Blind SSRF via Safety custom vulnerability database URL | Blind SSRF | `.safety-policy.yml` | - |
 | `scala-ammonite` | RCE via Ammonite predef.sc | RCE | `.ammonite/predef.sc` | - |
 | `scala-combined` | Combined RCE via build.sbt + project/plugins.sbt | RCE | `build.sbt` | - |
 | `scala-sbt-build` | RCE via Scala code execution in build.sbt | RCE | `build.sbt` | - |
@@ -284,6 +299,8 @@ This document lists all 349 available payloads across 141 categories.
 | `scons-construct` | RCE via SConstruct Python execution | RCE | `SConstruct` | - |
 | `scons-script` | RCE via SConscript Python execution | RCE | `SConstruct-modular` | - |
 | `scons-tool-ssrf` | SSRF via SCons custom tool repository | SSRF | `SConstruct-ssrf` | - |
+| `scorecard-action` | Blind SSRF via Scorecard GitHub Action custom publishing | Blind SSRF | `.github/workflows/scorecard.yml` | - |
+| `scorecard-ssrf` | Blind SSRF via Scorecard custom API configuration | Blind SSRF | `.scorecard.yml` | - |
 | `semantic-release-config` | RCE via .releaserc.js execution | RCE | `.releaserc.js` | - |
 | `semantic-release-plugin` | RCE via semantic-release custom plugin | RCE | `.releaserc.json` | - |
 | `semgrep-combined` | Combined RCE + SSRF via Semgrep custom rules and registry | RCE | `.semgrep.yaml` | - |
@@ -312,6 +329,7 @@ This document lists all 349 available payloads across 141 categories.
 | `swift-package` | RCE via Package.swift compilation and execution | RCE | `Package.swift` | - |
 | `swift-package-plugin` | RCE via Swift Package Manager build tool plugin | RCE | `Package.swift` | - |
 | `swift-unsafe-flags` | Potential RCE via Package.swift unsafe build settings | RCE | `Package.swift` | - |
+| `syft-ssrf` | Blind SSRF via Syft custom registry configuration | Blind SSRF | `.syft.yaml` | - |
 | `symlink-aws-config` | Symlink to AWS config file | Exfil | `symlink_aws_config` | - |
 | `symlink-aws-creds` | Symlink to AWS credentials file | Exfil | `symlink_aws_creds` | - |
 | `symlink-azure-creds` | Symlink to Azure CLI credentials | Exfil | `symlink_azure_creds` | - |
@@ -367,6 +385,7 @@ This document lists all 349 available payloads across 141 categories.
 | `webpack-config` | RCE via webpack.config.js execution | RCE | `webpack.config.js` | - |
 | `woodpecker-woodpecker` | RCE via .woodpecker.yml | RCE | `.woodpecker.yml` | - |
 | `yarn-registry` | SSRF via custom registry in .yarnrc | SSRF | `.yarnrc` | - |
+| `yarn-audit-ssrf` | Blind SSRF via yarn audit with custom registry | Blind SSRF | `.yarnrc.yml` | - |
 
 ## Payloads by Category
 
@@ -407,6 +426,18 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `.aider.conf.yml`
 - **Trigger**: `Run aider in project directory`
 - **Tags**: `ai`, `prompt-injection`, `aider`
+
+---
+
+### anchore
+
+#### `anchore-ssrf`
+
+**Blind SSRF via Anchore Engine feed and webhook URLs**
+
+- **Output**: `anchore-config.yaml`
+- **Trigger**: `anchore-cli image analyze image:tag`
+- **Tags**: `blind-ssrf`, `security-scanner`, `anchore`, `sbom`, `container-scanner`, `security-tool`
 
 ---
 
@@ -594,6 +625,26 @@ This document lists all 349 available payloads across 141 categories.
 
 ---
 
+### bearer
+
+#### `bearer-rule`
+
+**RCE via Bearer custom rule with external reference**
+
+- **Output**: `.bearer/custom-rules/canary_rule.yml`
+- **Trigger**: `bearer scan .`
+- **Tags**: `rce`, `security-scanner`, `bearer`, `sast`, `security-tool`
+
+#### `bearer-ssrf`
+
+**Blind SSRF via Bearer external configuration reference**
+
+- **Output**: `.bearer.yml`
+- **Trigger**: `bearer scan .`
+- **Tags**: `blind-ssrf`, `security-scanner`, `bearer`, `security-tool`
+
+---
+
 ### bitbucket
 
 #### `bitbucket-pipelines`
@@ -679,6 +730,26 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `.circleci/config.yml`
 - **Trigger**: `Push / PR to repository`
 - **Tags**: `rce`, `cicd`, `circleci`
+
+---
+
+### clair
+
+#### `clair-clairctl`
+
+**Blind SSRF via clairctl API endpoint configuration**
+
+- **Output**: `.clairctl.yaml`
+- **Trigger**: `clairctl report -c .clairctl.yaml image:tag`
+- **Tags**: `blind-ssrf`, `security-scanner`, `clair`, `container-scanner`, `security-tool`
+
+#### `clair-ssrf`
+
+**Blind SSRF via Clair custom vulnerability database URL**
+
+- **Output**: `clair-config.yaml`
+- **Trigger**: `clair -conf clair-config.yaml`
+- **Tags**: `blind-ssrf`, `security-scanner`, `clair`, `container-scanner`, `security-tool`
 
 ---
 
@@ -983,6 +1054,26 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `main.go`
 - **Trigger**: `dagger call build`
 - **Tags**: `rce`, `cicd`, `dagger`, `go`
+
+---
+
+### dastardly
+
+#### `dastardly-action`
+
+**Blind SSRF via Dastardly GitHub Action target**
+
+- **Output**: `.github/workflows/dastardly.yml`
+- **Trigger**: `GitHub Actions workflow trigger`
+- **Tags**: `blind-ssrf`, `security-scanner`, `dastardly`, `github-actions`, `security-tool`
+
+#### `dastardly-ssrf`
+
+**Blind SSRF via Dastardly scan target configuration**
+
+- **Output**: `dastardly-config.yml`
+- **Trigger**: `dastardly --config dastardly-config.yml`
+- **Tags**: `blind-ssrf`, `security-scanner`, `dastardly`, `dast`, `security-tool`
 
 ---
 
@@ -1501,6 +1592,26 @@ This document lists all 349 available payloads across 141 categories.
 
 ---
 
+### gosec
+
+#### `gosec-rules`
+
+**Gosec custom rules configuration with external URL**
+
+- **Output**: `gosec-rules.json`
+- **Trigger**: `gosec -conf gosec-rules.json ./...`
+- **Tags**: `blind-ssrf`, `security-scanner`, `gosec`, `go`, `security-tool`
+
+#### `gosec-ssrf`
+
+**Blind SSRF via Gosec configuration with external references**
+
+- **Output**: `.gosec.json`
+- **Trigger**: `gosec -conf .gosec.json ./...`
+- **Tags**: `blind-ssrf`, `security-scanner`, `gosec`, `go`, `sast`, `security-tool`
+
+---
+
 ### gradle
 
 #### `gradle-build`
@@ -1550,6 +1661,14 @@ This document lists all 349 available payloads across 141 categories.
 ---
 
 ### grype
+
+#### `grype-anchore-ssrf`
+
+**Blind SSRF via Grype custom Anchore database URL**
+
+- **Output**: `.grype/config.yaml`
+- **Trigger**: `grype .`
+- **Tags**: `blind-ssrf`, `security-scanner`, `grype`, `anchore`, `container-scanner`, `security-tool`
 
 #### `grype-ssrf`
 
@@ -1654,6 +1773,34 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `.netrc`
 - **Trigger**: `curl/git reads .netrc`
 - **Tags**: `honeytoken`, `credentials`, `netrc`
+
+---
+
+### horusec
+
+#### `horusec-combined`
+
+**Combined SSRF + RCE via Horusec config and custom rules**
+
+- **Output**: `horusec-config.json`
+- **Trigger**: `horusec start`
+- **Tags**: `rce`, `ssrf`, `security-scanner`, `horusec`, `sast`, `security-tool`, `combined`
+
+#### `horusec-rules`
+
+**RCE via Horusec custom rules with code execution**
+
+- **Output**: `.horusec/rules/canary-rule.json`
+- **Trigger**: `horusec start -c .horusec-rules-config.json`
+- **Tags**: `rce`, `security-scanner`, `horusec`, `sast`, `security-tool`
+
+#### `horusec-ssrf`
+
+**Blind SSRF via Horusec API endpoint configuration**
+
+- **Output**: `.horusec-ssrf.json`
+- **Trigger**: `horusec start -c .horusec-ssrf.json`
+- **Tags**: `blind-ssrf`, `security-scanner`, `horusec`, `sast`, `security-tool`
 
 ---
 
@@ -2873,6 +3020,26 @@ This document lists all 349 available payloads across 141 categories.
 
 ---
 
+### safety
+
+#### `safety-api`
+
+**Blind SSRF via Safety custom API endpoint**
+
+- **Output**: `.safety.yml`
+- **Trigger**: `safety check`
+- **Tags**: `blind-ssrf`, `security-scanner`, `safety`, `python`, `security-tool`
+
+#### `safety-ssrf`
+
+**Blind SSRF via Safety custom vulnerability database URL**
+
+- **Output**: `.safety-policy.yml`
+- **Trigger**: `safety check --policy-file .safety-policy.yml`
+- **Tags**: `blind-ssrf`, `security-scanner`, `safety`, `python`, `sca`, `security-tool`
+
+---
+
 ### scala
 
 #### `scala-ammonite`
@@ -2942,6 +3109,26 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `SConstruct-ssrf`
 - **Trigger**: `scons -f SConstruct-ssrf`
 - **Tags**: `ssrf`, `build-system`, `python`, `scons`
+
+---
+
+### scorecard
+
+#### `scorecard-action`
+
+**Blind SSRF via Scorecard GitHub Action custom publishing**
+
+- **Output**: `.github/workflows/scorecard.yml`
+- **Trigger**: `GitHub Actions workflow trigger`
+- **Tags**: `blind-ssrf`, `security-scanner`, `scorecard`, `github-actions`, `security-tool`
+
+#### `scorecard-ssrf`
+
+**Blind SSRF via Scorecard custom API configuration**
+
+- **Output**: `.scorecard.yml`
+- **Trigger**: `scorecard --repo=<repo> (requires GitHub token)`
+- **Tags**: `blind-ssrf`, `security-scanner`, `scorecard`, `openssf`, `security-tool`
 
 ---
 
@@ -3210,6 +3397,18 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `Package.swift`
 - **Trigger**: `swift build or swift run`
 - **Tags**: `rce`, `package-manager`, `swift`, `ios`, `macos`, `spm`
+
+---
+
+### syft
+
+#### `syft-ssrf`
+
+**Blind SSRF via Syft custom registry configuration**
+
+- **Output**: `.syft.yaml`
+- **Trigger**: `syft scan .`
+- **Tags**: `blind-ssrf`, `security-scanner`, `syft`, `sbom`, `container-scanner`, `security-tool`
 
 ---
 
@@ -3726,5 +3925,17 @@ This document lists all 349 available payloads across 141 categories.
 - **Output**: `.yarnrc`
 - **Trigger**: `yarn install`
 - **Tags**: `ssrf`, `package-manager`, `yarn`, `javascript`, `config`
+
+---
+
+### yarn-audit
+
+#### `yarn-audit-ssrf`
+
+**Blind SSRF via yarn audit with custom registry**
+
+- **Output**: `.yarnrc.yml`
+- **Trigger**: `yarn npm audit`
+- **Tags**: `blind-ssrf`, `security-scanner`, `yarn`, `audit`, `sca`, `security-tool`
 
 ---
