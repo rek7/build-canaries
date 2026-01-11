@@ -64,8 +64,8 @@ flowchart LR
         C1 --> C2
     end
 
-    phase1 --> phase2
-    T2 -->|"Refine"| phase1
+    A4 --> phase2
+    T2 -->|"Refine"| A4
     T2 -->|"Pass"| phase3
     phase3 --> phase4
 ```
