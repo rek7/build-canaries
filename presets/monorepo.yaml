@@ -1,0 +1,13 @@
+name: monorepo
+description: Monorepo tool payloads (Turborepo, Nx, Lerna)
+
+payloads:
+  # Turborepo
+  - turborepo-config
+
+  # Nx
+  - nx-config
+  - nx-project
+
+  # Lerna
+  - lerna-config

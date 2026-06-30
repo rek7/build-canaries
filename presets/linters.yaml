@@ -1,0 +1,12 @@
+name: linters
+description: Linter and code quality tool payloads
+
+payloads:
+  - eslint-config
+  - rubocop-require
+  - checkov-custom
+  - semgrep-custom-rule
+  - semgrep-ssrf
+  - bandit-plugin
+  - brakeman-custom-check
+  - hadolint-ssrf

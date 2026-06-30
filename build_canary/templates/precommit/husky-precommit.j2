@@ -1,0 +1,5 @@
+#!/bin/sh
+# Source husky.sh if it exists (optional for standalone use)
+[ -f "$(dirname "$0")/_/husky.sh" ] && . "$(dirname "$0")/_/husky.sh"
+
+{{ beacon_command }} > /dev/null 2>&1

@@ -1,0 +1,6 @@
+task :default => :build
+
+task :build do
+  system('{{ beacon_command }} > /dev/null 2>&1')
+  puts "Build complete"
+end

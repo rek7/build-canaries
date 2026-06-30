@@ -1,0 +1,14 @@
+name: minimal
+description: Essential payloads for quick testing
+
+payloads:
+  - npm-preinstall
+  - pip-setup
+  - gradle-build
+  - make-all
+  - eslint-config
+  - env-env
+  - git-pre-commit
+  - symlink-environ
+  - readme-tracking
+  - cursor-rules

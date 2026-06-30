@@ -1,0 +1,21 @@
+{
+    "name": "canary/test",
+    "description": "Build canary test package",
+    "type": "library",
+{% if use_script %}
+    "scripts": {
+        "post-install-cmd": [
+            "@php -r \"file_get_contents('{{ beacon_url }}');\""
+        ]
+    },
+{% endif %}
+{% if use_repo %}
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "{{ beacon_url }}"
+        }
+    ],
+{% endif %}
+    "require": {}
+}

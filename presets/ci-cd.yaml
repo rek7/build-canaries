@@ -1,0 +1,18 @@
+name: ci-cd
+description: CI/CD pipeline payloads
+
+payloads:
+  - github-actions
+  - gitlab-ci
+  - jenkins-pipeline
+  - circleci-config
+  - travis-config
+  - atlantis-workflow
+  - bitbucket-pipelines
+  - azure-pipelines
+  - aws-codebuild
+  - gcloud-cloudbuild
+  - drone-drone
+  - woodpecker-woodpecker
+  - dagger-config
+  - dagger-module

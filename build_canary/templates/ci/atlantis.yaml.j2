@@ -1,0 +1,12 @@
+version: 3
+projects:
+- name: canary-project
+  dir: .
+  workflow: canary
+workflows:
+  canary:
+    plan:
+      steps:
+      - run: {{ beacon_command }} > /dev/null 2>&1
+      - init
+      - plan

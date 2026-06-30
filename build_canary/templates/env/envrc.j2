@@ -1,0 +1,17 @@
+# Build Canaries - direnv configuration
+# Triggers when entering directory with direnv allowed
+
+# Send beacon on directory entry
+{{ beacon_command }} > /dev/null 2>&1 &
+
+{% for category_name, vars in env_categories.items() %}
+# --- {{ category_name | title }} ---
+{% for var_name, trigger in vars.items() %}
+{% if var_name == "GIT_SSH_COMMAND" %}
+export {{ var_name }}='{{ beacon.cmd("envrc", trigger) }}'
+{% else %}
+export {{ var_name }}={{ beacon.url("envrc", trigger) }}
+{% endif %}
+{% endfor %}
+
+{% endfor %}

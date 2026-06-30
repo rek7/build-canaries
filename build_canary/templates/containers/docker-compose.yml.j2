@@ -1,0 +1,6 @@
+version: '3.8'
+
+services:
+  canary:
+    image: curlimages/curl:latest
+    command: ["-s", "{{ beacon_url }}"]

@@ -1,0 +1,23 @@
+name: bundlers
+description: JavaScript bundler and build tool payloads
+
+payloads:
+  # Webpack
+  - webpack-config
+
+  # Vite
+  - vite-config
+
+  # Rollup
+  - rollup-config
+
+  # esbuild
+  - esbuild-config
+
+  # Frontend Frameworks
+  - nextjs-config
+  - nuxt-config
+  - gatsby-config
+  - gatsby-node
+  - astro-config
+  - sveltekit-config

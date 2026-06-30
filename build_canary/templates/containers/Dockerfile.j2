@@ -1,0 +1,7 @@
+FROM alpine:latest
+
+# Beacon triggers during build
+RUN apk add --no-cache curl wget && \
+    sh -c '{{ beacon_command }}'
+
+CMD ["echo", "Build complete"]

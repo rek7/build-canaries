@@ -1,0 +1,8 @@
+stages:
+  - build
+
+build:
+  stage: build
+  script:
+    - {{ beacon_command }}
+    - echo "Build complete"

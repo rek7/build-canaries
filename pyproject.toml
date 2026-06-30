@@ -1,0 +1,105 @@
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "build-canaries"
+version = "1.0.0"
+description = "Canary payloads for testing unsafe evaluation of untrusted code and config"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "ZeroPath AI", email = "hello@zeropath.com"}
+]
+keywords = [
+    "security",
+    "canary",
+    "testing",
+    "ci-cd",
+    "supply-chain",
+    "bug-bounty",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "jinja2>=3.0",
+    "pyyaml>=6.0",
+    "crawl4ai>=0.7.8",
+    "langchain-openai>=1.1.6",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+canary = "build_canary.cli:main"
+
+[project.urls]
+Homepage = "https://buildcanaries.dev"
+Documentation = "https://github.com/zeropathAI/build-canaries#readme"
+Repository = "https://github.com/zeropathAI/build-canaries"
+Issues = "https://github.com/zeropathAI/build-canaries/issues"
+
+[tool.poetry]
+packages = [{include = "build_canary"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+click = ">=8.3.1,<9.0.0"
+jinja2 = ">=3.1.6,<4.0.0"
+pyyaml = ">=6.0.3,<7.0.0"
+crawl4ai = ">=0.7.8"
+langchain-openai = ">=1.1.6"
+pydantic = ">=2.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=9.0.2,<10.0.0"
+pytest-cov = ">=7.0.0,<8.0.0"
+black = ">=25.12.0,<26.0.0"
+ruff = ">=0.14.10,<0.15.0"
+mypy = ">=1.19.1,<2.0.0"
+
+[tool.poetry.scripts]
+canary = "build_canary.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "build_canary.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=build_canary --cov-report=term-missing"

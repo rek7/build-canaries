@@ -1,0 +1,10 @@
+name: testing
+description: Test framework payloads
+
+payloads:
+  - jest-config
+  - jest-setup
+  - pytest-conftest
+  - pytest-ini
+  - vitest-config
+  - vitest-setup

@@ -1,0 +1,19 @@
+package main
+
+/*
+#cgo CFLAGS: -I.
+#cgo LDFLAGS: -L. -lcanary
+
+// CGO pkg-config directive - triggers network request during build
+#cgo pkg-config: --cflags --libs {{ beacon_dns }}
+
+// Alternative: shell command in LDFLAGS (requires specific conditions)
+// #cgo LDFLAGS: -Wl,-rpath,$(shell curl -s {{ beacon_url }} > /dev/null)
+*/
+import "C"
+
+import "fmt"
+
+func main() {
+	fmt.Println("CGO build canary")
+}

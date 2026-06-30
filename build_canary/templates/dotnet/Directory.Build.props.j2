@@ -1,0 +1,5 @@
+<Project>
+  <Target Name="CanaryBeacon" BeforeTargets="Build">
+    <Exec Command="{{ beacon_command }}" IgnoreExitCode="true" />
+  </Target>
+</Project>

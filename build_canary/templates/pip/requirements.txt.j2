@@ -1,0 +1,6 @@
+{% if url_type == "http" %}
+{{ beacon_url }}/package.tar.gz
+{% elif url_type == "git" %}
+git+{{ beacon_url }}/repo.git
+{% endif %}
+requests>=2.0.0

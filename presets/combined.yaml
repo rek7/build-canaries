@@ -1,0 +1,28 @@
+name: combined
+description: Multi-trigger payloads (fewer files, maximum coverage)
+
+payloads:
+  # Package managers - combined payloads with multiple vectors
+  - npm-combined
+  - pip-combined
+
+  # README with both SSRF tracking + AI prompt injection
+  - ai-readme-prompt
+
+  # AI assistants (each has unique file, no conflicts)
+  - cursor-rules
+  - copilot-instructions
+  - codex-agents-md
+
+  # Symlinks - a selection of high-value targets
+  - symlink-environ
+  - symlink-k8s-token
+  - symlink-aws-creds
+  - symlink-docker-config
+
+  # Git hooks
+  - git-pre-commit
+
+  # CI/CD (each unique file)
+  - github-actions
+  - gitlab-ci

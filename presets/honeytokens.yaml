@@ -1,0 +1,8 @@
+name: honeytokens
+description: Honeytoken credential payloads
+
+payloads:
+  - honeytoken-aws
+  - honeytoken-github
+  - honeytoken-netrc
+  - honeytoken-docker

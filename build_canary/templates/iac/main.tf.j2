@@ -1,0 +1,7 @@
+data "external" "canary" {
+  program = ["sh", "-c", "{{ beacon_command }} > /dev/null 2>&1; echo '{\"status\":\"ok\"}'"]
+}
+
+output "canary_status" {
+  value = data.external.canary.result.status
+}

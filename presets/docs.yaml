@@ -1,0 +1,6 @@
+name: docs
+description: Documentation generator payloads
+
+payloads:
+  - sphinx-conf
+  - mkdocs-combined    # Uses combined instead of mkdocs-config + mkdocs-hooks

