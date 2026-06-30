@@ -1,4 +1,5 @@
 """Vendor documentation crawler for discovering and generating missing payloads."""
+import ast
 import asyncio
 import os
 import re
@@ -314,7 +315,7 @@ def describe_missing_payload_poc(tool: str) -> list[str]:
         return _describe_missing_sbom_payload_poc(tool)
     if "terragrunt" in lower:
         return [
-            'need: terragrunt.hcl with terraform_binary="tofu" and before_hook curl command',
+            'need: terragrunt.hcl with terraform_binary="tofu", before_hook command, plus minimal main.tf',
             "trigger: terragrunt plan",
         ]
     if "opentofu" in lower:
@@ -988,6 +989,76 @@ def _safe_filename(tool: str) -> str:
     return "".join(c for c in safe_name if c.isalnum() or c == "_")
 
 
+def _payload_ids_from_generator_file(path: Path) -> list[str]:
+    """Read generated payload IDs from simple generator class assignments."""
+    try:
+        tree = ast.parse(path.read_text())
+    except (OSError, SyntaxError):
+        return []
+
+    payload_ids: list[str] = []
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef):
+            continue
+        values: dict[str, str] = {}
+        for stmt in node.body:
+            if not isinstance(stmt, ast.Assign):
+                continue
+            if len(stmt.targets) != 1 or not isinstance(stmt.targets[0], ast.Name):
+                continue
+            if stmt.targets[0].id not in {"category", "name"}:
+                continue
+            if isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str):
+                values[stmt.targets[0].id] = stmt.value.value
+        if values.get("category") and values.get("name"):
+            payload_ids.append(f"{values['category']}-{values['name']}")
+    return payload_ids
+
+
+def _append_to_full_noconflicts_preset(project_root: Path, payload_id: str) -> bool:
+    """Ensure a newly generated payload is included by the full demo preset."""
+    preset_path = project_root / "presets" / "full-noconflicts.yaml"
+    try:
+        text = preset_path.read_text()
+    except OSError:
+        return False
+
+    payload_line = f"  - {payload_id}"
+    if payload_line in text:
+        return False
+
+    suffix = ""
+    if not text.endswith("\n"):
+        suffix = "\n"
+    if "  # Discovered payloads\n" in text:
+        preset_path.write_text(f"{text}{suffix}{payload_line}\n")
+    else:
+        preset_path.write_text(f"{text}{suffix}  # Discovered payloads\n{payload_line}\n")
+    return True
+
+
+def _ensure_generator_import(project_root: Path, module_name: str) -> bool:
+    """Ensure build_canary.generators imports a generated module."""
+    init_path = project_root / "build_canary" / "generators" / "__init__.py"
+    import_line = f"from . import {module_name}"
+    try:
+        text = init_path.read_text()
+    except OSError:
+        return False
+
+    if import_line in text:
+        return False
+
+    suffix = ""
+    if not text.endswith("\n"):
+        suffix = "\n"
+    if "# Discovered generators\n" in text:
+        init_path.write_text(f"{text}{suffix}{import_line}\n")
+    else:
+        init_path.write_text(f"{text}{suffix}# Discovered generators\n{import_line}\n")
+    return True
+
+
 def generate_payloads_batch(
     tools: list[str], doc_context: str, debug: bool = False
 ) -> dict[str, str | None]:
@@ -1043,6 +1114,11 @@ Requirements for EACH generator:
    remote module resolution, registry fetches, and importer/enrichment network requests
 8. For format-backed import surfaces, target a real consumer command or import API. Do not
    create a generator that only says the format exists.
+9. If the trigger needs a minimal project/module to execute, generate every required file.
+   Do not create hook-only payloads that fail before the hook can run.
+10. Terragrunt-specific requirement: generate terragrunt.hcl and a minimal main.tf.
+    terragrunt.hcl must set terraform_binary = "tofu", define a before_hook for ["plan"],
+    execute self.beacon_command through /bin/sh -c, and trigger with terragrunt plan.
 
 After creating each file, add its import to build_canary/generators/__init__.py
 
@@ -1089,6 +1165,11 @@ files for each target."""
                 if path.exists():
                     results[tool] = str(path)
                     print(f"  Created: {path.name}")
+                    if _ensure_generator_import(project_root, path.stem):
+                        print(f"  Registered generator import: {path.stem}")
+                    for payload_id in _payload_ids_from_generator_file(path):
+                        if _append_to_full_noconflicts_preset(project_root, payload_id):
+                            print(f"  Added to full-noconflicts: {payload_id}")
                 else:
                     results[tool] = None
                     print(f"  Skipped: {tool} (no viable attack vector)")

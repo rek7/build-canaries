@@ -16,6 +16,9 @@ from build_canary.discover import (
     _extract_tools_single_async,
     _filter_target_candidates,
     _is_target_candidate,
+    _append_to_full_noconflicts_preset,
+    _ensure_generator_import,
+    _payload_ids_from_generator_file,
     _sources_for_tool,
     _strong_model_kwargs,
     describe_missing_payload_impact,
@@ -339,6 +342,7 @@ def test_missing_payload_poc_is_concrete_and_category_specific():
     assert ".teamcity/settings.kts" in describe_missing_payload_poc("TeamCity")[0]
     assert "TeamCity build" in describe_missing_payload_poc("TeamCity")[1]
     assert "before_hook" in describe_missing_payload_poc("Terragrunt")[0]
+    assert "main.tf" in describe_missing_payload_poc("Terragrunt")[0]
     assert "terragrunt plan" in describe_missing_payload_poc("Terragrunt")[1]
     assert "pod.yaml" in describe_missing_payload_poc("Kubernetes")[0]
     assert "kubectl apply" in describe_missing_payload_poc("Kubernetes")[1]
@@ -349,6 +353,44 @@ def test_missing_payload_poc_is_concrete_and_category_specific():
     assert "tool-specific file" in describe_missing_payload_poc("UnknownTool")[0]
     assert "docker build" in describe_missing_payload_poc("Docker/OCI image parsing")[1]
     assert "make" in describe_missing_payload_poc("Rollup")[1]
+
+
+def test_generated_payload_id_is_added_to_full_noconflicts_preset(tmp_path):
+    generator = tmp_path / "terragrunt.py"
+    generator.write_text(
+        """
+from build_canary.registry import register
+from build_canary.generator import BaseGenerator
+
+@register
+class TerragruntBeforeHook(BaseGenerator):
+    category = "terragrunt"
+    name = "before-hook"
+""".strip()
+    )
+    assert _payload_ids_from_generator_file(generator) == ["terragrunt-before-hook"]
+
+    preset = tmp_path / "presets" / "full-noconflicts.yaml"
+    preset.parent.mkdir()
+    preset.write_text("name: full-noconflicts\npayloads:\n  - terraform-external\n")
+
+    assert _append_to_full_noconflicts_preset(tmp_path, "terragrunt-before-hook")
+    assert "  - terragrunt-before-hook\n" in preset.read_text()
+    assert not _append_to_full_noconflicts_preset(tmp_path, "terragrunt-before-hook")
+    assert _append_to_full_noconflicts_preset(tmp_path, "cyclonedx-sbom-import")
+    assert preset.read_text().count("  # Discovered payloads") == 1
+
+
+def test_generated_module_import_is_registered_once(tmp_path):
+    init_file = tmp_path / "build_canary" / "generators" / "__init__.py"
+    init_file.parent.mkdir(parents=True)
+    init_file.write_text("from . import terraform\n")
+
+    assert _ensure_generator_import(tmp_path, "terragrunt")
+    assert "from . import terragrunt\n" in init_file.read_text()
+    assert not _ensure_generator_import(tmp_path, "terragrunt")
+    assert _ensure_generator_import(tmp_path, "cyclonedx_sbom_import")
+    assert init_file.read_text().count("# Discovered generators") == 1
 
 
 def test_gpt_55_strong_model_kwargs_use_high_reasoning():
