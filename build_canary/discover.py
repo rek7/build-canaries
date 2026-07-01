@@ -13,6 +13,9 @@ from pydantic import BaseModel, Field
 from .registry import GeneratorRegistry
 
 
+EXTRACTION_TIMEOUT_SECONDS = 180
+
+
 class DiscoveredTools(BaseModel):
     """Structured output for tool discovery."""
 
@@ -646,7 +649,7 @@ Documentation:
 
     try:
         result: DiscoveredTools = await asyncio.wait_for(
-            structured_llm.ainvoke(prompt), timeout=60
+            structured_llm.ainvoke(prompt), timeout=EXTRACTION_TIMEOUT_SECONDS
         )
         raw_extracted = list(result.extracted)
         raw_predicted = list(result.predicted)
@@ -676,8 +679,11 @@ Documentation:
         return url, extracted, predicted
     except asyncio.TimeoutError:
         counter["done"] += 1
-        print(f"  [{counter['done']}/{counter['total']}] Timeout: {url}")
-        raise RuntimeError(f"Extraction timed out for {url}")
+        print(
+            f"  [{counter['done']}/{counter['total']}] Timeout: {url} "
+            "(skipping this page)"
+        )
+        return url, [], []
     except Exception as e:
         counter["done"] += 1
         print(f"  [{counter['done']}/{counter['total']}] Error: {url}: {e}")
@@ -688,7 +694,7 @@ def extract_tools_parallel(
     documents: list[tuple[str, str]],
     weak_model: Optional[str] = None,
     strong_model: Optional[str] = None,
-    max_concurrent: int = 100,
+    max_concurrent: int = 8,
     include_sources: bool = False,
     debug: bool = False,
 ) -> (

@@ -65,6 +65,18 @@ class FakeExtractionLLM:
         return FakeStructuredExtractionLLM()
 
 
+class SlowStructuredExtractionLLM:
+    async def ainvoke(self, prompt):
+        await asyncio.sleep(1)
+        return DiscoveredTools(extracted=["npm"], predicted=[], reasoning=[])
+
+
+class SlowExtractionLLM:
+    def with_structured_output(self, schema):
+        assert schema is DiscoveredTools
+        return SlowStructuredExtractionLLM()
+
+
 class FakeStructuredDedupLLM:
     def invoke(self, prompt):
         assert "In the reasoning field" in prompt
@@ -262,6 +274,27 @@ def test_debug_extraction_prints_reasoning_and_filtered_candidates(capsys):
     assert "package.json identifies npm package processing." in output
     assert "Dockerfile identifies Docker build-context processing." in output
     assert "filtered: gitignore" in output
+
+
+def test_extraction_timeout_skips_page(monkeypatch, capsys):
+    monkeypatch.setattr(discover_module, "EXTRACTION_TIMEOUT_SECONDS", 0.01)
+    counter = {"done": 0, "total": 1}
+
+    url, extracted, predicted = asyncio.run(
+        _extract_tools_single_async(
+            "Slow page",
+            "http://example.test/docs/slow",
+            SlowExtractionLLM(),
+            counter,
+            debug=False,
+        )
+    )
+
+    output = capsys.readouterr().out
+    assert url == "http://example.test/docs/slow"
+    assert extracted == []
+    assert predicted == []
+    assert "Timeout: http://example.test/docs/slow (skipping this page)" in output
 
 
 def test_debug_deduplication_prints_reasoning(capsys):
