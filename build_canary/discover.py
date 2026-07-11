@@ -551,6 +551,7 @@ def fetch_docs(url: str, max_depth: Optional[int] = None, max_concurrent: int = 
     async def _crawl():
         from crawl4ai import AsyncWebCrawler
         from crawl4ai.async_configs import BrowserConfig, CrawlerRunConfig
+        from crawl4ai.async_logger import AsyncLogger
 
         parsed = urlparse(url)
         base_domain = parsed.netloc
@@ -558,6 +559,7 @@ def fetch_docs(url: str, max_depth: Optional[int] = None, max_concurrent: int = 
         browser_config = BrowserConfig(
             headless=True,
             text_mode=True,  # Disable images for speed
+            verbose=False,
         )
 
         run_config = CrawlerRunConfig(
@@ -565,9 +567,13 @@ def fetch_docs(url: str, max_depth: Optional[int] = None, max_concurrent: int = 
             excluded_tags=["nav", "footer", "aside", "script", "style"],
             exclude_external_links=True,
             cache_mode="BYPASS",
+            verbose=False,
         )
 
-        async with AsyncWebCrawler(config=browser_config) as crawler:
+        async with AsyncWebCrawler(
+            config=browser_config,
+            logger=AsyncLogger(verbose=False),
+        ) as crawler:
             return await _crawl_parallel(
                 crawler, run_config, url, base_domain, max_depth, max_concurrent
             )
