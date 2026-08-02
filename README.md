@@ -61,7 +61,7 @@ Build Canaries was created at [ZeroPath](https://zeropath.com) after we caught a
 
 Build Canaries was released as part of **[Scanning the Scanners: Turning Security Vendors into Supply-Chain Weapons](https://blog.raphael.karger.is/articles/2026-08/bh-2026)**, presented at Black Hat USA 2026 by [Raphael Karger](https://raphael.karger.is). The talk uses this tool to test 20 self-service hosted scanner platforms and walks through the confirmed cases where a submitted repository reached the vendor's own credentials.
 
-For more information — including the full slide deck — see the **[blog post](https://blog.raphael.karger.is/articles/2026-08/bh-2026)**. [DVASP](https://github.com/rek7/DVASP) is a deliberately vulnerable scanner you can point Build Canaries at to try this out locally.
+For more information, including the full slide deck, see the **[blog post](https://blog.raphael.karger.is/articles/2026-08/bh-2026)**. [DVASP](https://github.com/rek7/DVASP) is a deliberately vulnerable scanner you can point Build Canaries at to try this out locally.
 
 ## Installation
 
