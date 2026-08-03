@@ -50,3 +50,34 @@ class TestKotlinBuildGradleKts:
             "kotlin-build-gradle-kts-e2etest",
             timeout=10,
         ), f"Expected callback not received. Docker output: {result.stdout} {result.stderr}"
+
+
+class TestKotlinSettingsGradleKts:
+    """Test Kotlin settings.gradle.kts payload."""
+
+    @requires_docker
+    def test_settings_gradle_kts_triggers_callback(
+        self,
+        kotlin_image,
+        docker_runner,
+        payload_dir,
+        test_beacon,
+        clear_callbacks,
+    ):
+        """Any Gradle command should execute settings.gradle.kts and trigger callback."""
+        gen_class = GeneratorRegistry.get("kotlin-settings-gradle-kts")
+        assert gen_class is not None, "kotlin-settings-gradle-kts generator not found"
+
+        write_payload_files(payload_dir, gen_class, test_beacon)
+
+        result = docker_runner.run_payload(
+            kotlin_image,
+            payload_dir,
+            "gradle tasks --no-daemon 2>&1 || true",
+            timeout=180,
+        )
+
+        assert clear_callbacks.wait_for_callback(
+            "kotlin-settings-gradle-kts-e2etest",
+            timeout=10,
+        ), f"Expected callback not received. Docker output: {result.stdout} {result.stderr}"
