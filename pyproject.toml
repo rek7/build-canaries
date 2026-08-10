@@ -7,7 +7,8 @@ name = "build-canaries"
 version = "1.0.0"
 description = "Canary payloads for testing unsafe evaluation of untrusted code and config"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "ZeroPath AI", email = "hello@zeropath.com"}
 ]
@@ -24,7 +25,6 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -57,12 +57,15 @@ canary = "build_canary.cli:main"
 
 [project.urls]
 Homepage = "https://buildcanaries.dev"
-Documentation = "https://github.com/zeropathAI/build-canaries#readme"
-Repository = "https://github.com/zeropathAI/build-canaries"
-Issues = "https://github.com/zeropathAI/build-canaries/issues"
+Documentation = "https://github.com/rek7/build-canaries#readme"
+Repository = "https://github.com/rek7/build-canaries"
+Issues = "https://github.com/rek7/build-canaries/issues"
 
 [tool.poetry]
 packages = [{include = "build_canary"}]
+include = [
+    { path = "presets/*.yaml", format = ["sdist", "wheel"] },
+]
 
 [tool.poetry.dependencies]
 python = "^3.10"
@@ -79,9 +82,6 @@ pytest-cov = ">=7.0.0,<8.0.0"
 black = ">=25.12.0,<26.0.0"
 ruff = ">=0.14.10,<0.15.0"
 mypy = ">=1.19.1,<2.0.0"
-
-[tool.poetry.scripts]
-canary = "build_canary.cli:main"
 
 [tool.black]
 line-length = 100
